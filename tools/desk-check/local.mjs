@@ -6,8 +6,7 @@ import { parseArgs } from 'node:util';
 import {
   DEFAULT_MAX_BUNDLE_FILES,
   computeBundleDigest, decodeUtf8, finish, isProtected, isSafeBundleRelPath, isSafePath,
-  loadProject, matchSlot, FileLimitError, readBoundedFile, safeText,
-} from './lib/common.mjs';
+  loadProject, matchSlot, FileLimitError, readBoundedFile, safeText, isMainModule } from './lib/common.mjs';
 
 export function readLocalSlot(root, file, project) {
   const path = relative(root, file).split(sep).join('/');
@@ -152,4 +151,4 @@ async function main() {
   }
 }
 
-if (import.meta.main) process.exitCode = await main();
+if (isMainModule(import.meta)) process.exitCode = await main();

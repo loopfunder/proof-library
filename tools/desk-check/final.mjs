@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
-import { ITEM_ID_RE, isProtected, loadProject, matchSlot, readBaseJson, safeText, summary } from './lib/common.mjs';
+import { ITEM_ID_RE, isProtected, loadProject, matchSlot, readBaseJson, safeText, summary, isMainModule } from './lib/common.mjs';
 import { verifyReceiptDetails } from './receipt.mjs';
 
 export function requireAccepted(verdict, stage, itemId, { expectedBundleSha256, expectedImage } = {}) {
@@ -76,4 +76,4 @@ function main() {
   }
 }
 
-if (import.meta.main) process.exitCode = main();
+if (isMainModule(import.meta)) process.exitCode = main();

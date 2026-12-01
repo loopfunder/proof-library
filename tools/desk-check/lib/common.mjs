@@ -1,8 +1,9 @@
 // Helpers shared by every desk check. Trusted code: it runs from the BASE
 // branch checkout, never from the pull request.
 import { createHash } from 'node:crypto';
-import { closeSync, constants, fstatSync, openSync, readSync, writeFileSync, appendFileSync } from 'node:fs';
+import { closeSync, constants, fstatSync, openSync, readSync, realpathSync, writeFileSync, appendFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { parseStrictJson } from './strict-json.mjs';
 
 // Same patterns as the desk server (spec 02).
@@ -301,4 +302,17 @@ export function readBaseJson(path, { unsignedIntegers = true } = {}) {
   const decoded = decodeUtf8(readBoundedFile(path, 65536, 'base configuration'));
   if (decoded.reason) throw new Error(decoded.reason);
   return parseStrictJson(decoded.text, { maxDepth: 12, unsignedIntegers });
+}
+
+// True when the module is the program node was started with. import.meta.main exists only on newer
+// Node releases; without this fallback an older Node would load a check, skip it and exit 0.
+export function isMainModule(meta) {
+  if (typeof meta.main === 'boolean') return meta.main;
+  const entry = process.argv[1];
+  if (!entry) return false;
+  try {
+    return realpathSync(entry) === realpathSync(fileURLToPath(meta.url));
+  } catch {
+    return false;
+  }
 }

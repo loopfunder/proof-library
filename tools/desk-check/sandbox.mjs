@@ -10,8 +10,7 @@ import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import {
   FileLimitError, ITEM_ID_RE, PINNED_IMAGE_RE,
-  decodeUtf8, finish, loadProject, readBaseJson, readBoundedFile, safeText, validateSandbox,
-} from './lib/common.mjs';
+  decodeUtf8, finish, loadProject, readBaseJson, readBoundedFile, safeText, validateSandbox, isMainModule } from './lib/common.mjs';
 import { parseStrictJson } from './lib/strict-json.mjs';
 import { verifyReceiptDetails } from './receipt.mjs';
 
@@ -390,4 +389,4 @@ async function main() {
   }
 }
 
-if (import.meta.main) process.exitCode = await main();
+if (isMainModule(import.meta)) process.exitCode = await main();

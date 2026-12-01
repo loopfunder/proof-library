@@ -7,6 +7,8 @@ on:
 
 permissions:
   contents: read
+  # Read-only access to this repository's own container package, for pulling the pinned sandbox image.
+  packages: read
 
 concurrency:
   group: desk-check-${{ github.event.pull_request.number }}
@@ -40,10 +42,19 @@ jobs:
           node-version: 22
 
       - name: Pull pinned sandbox image before cutting network
+        env:
+          PULL_TOKEN: ${{ github.token }}
+          PULL_ACTOR: ${{ github.actor }}
         run: |
           set -euo pipefail
           IMAGE="$(node -e 'const fs=require("fs");const p=JSON.parse(fs.readFileSync("base/desk/project.json","utf8"));const img=p.sandbox&&p.sandbox.image;if(!/^[a-z0-9][a-z0-9._\/-]*(?::[A-Za-z0-9._-]+)?@sha256:[0-9a-f]{64}$/.test(img||"")){process.exit(1);}console.log(img);')"
-          docker pull --quiet "$IMAGE"
+          if [[ "$IMAGE" == ghcr.io/* ]]; then
+            printf '%s' "$PULL_TOKEN" | docker login ghcr.io -u "$PULL_ACTOR" --password-stdin >/dev/null
+          fi
+          status=0
+          docker pull --quiet "$IMAGE" || status=$?
+          docker logout ghcr.io >/dev/null 2>&1 || true
+          exit $status
 
       - name: Fetch the merge snapshot as data
         env:

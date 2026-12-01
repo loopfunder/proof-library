@@ -9,8 +9,7 @@ import {
   DEFAULT_MAX_BUNDLE_FILES,
   computeBundleDigest, isSafeBundleRelPath, isSafePath, isProtected, matchSlot,
   decodeUtf8, loadProject, readBaseJson, FileLimitError, readBoundedFile,
-  writeJson, finish, safeText, summary,
-} from './lib/common.mjs';
+  writeJson, finish, safeText, summary, isMainModule } from './lib/common.mjs';
 
 export const MAX_CHANGE_BYTES = 203;
 const oidPattern = /^(?:[a-f0-9]{40}|[a-f0-9]{64})(?![\s\S])/;
@@ -358,4 +357,4 @@ function main() {
   }
 }
 
-if (import.meta.main) process.exitCode = main();
+if (isMainModule(import.meta)) process.exitCode = main();

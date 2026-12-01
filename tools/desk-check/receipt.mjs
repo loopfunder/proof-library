@@ -5,8 +5,7 @@ import { parseArgs } from 'node:util';
 import {
   DEFAULT_MAX_BUNDLE_FILES,
   computeBundleDigest, isProtected, isSafeBundleRelPath, isSafePath,
-  loadProject, matchSlot, readBaseJson, readBoundedFile, safeText,
-} from './lib/common.mjs';
+  loadProject, matchSlot, readBaseJson, readBoundedFile, safeText, isMainModule } from './lib/common.mjs';
 
 const SHA256_RE = /^[a-f0-9]{64}(?![\s\S])/;
 
@@ -122,7 +121,7 @@ export function verifyReceipt({ out, project, gate }) {
   return verifyReceiptDetails({ out, project, gate }).itemId;
 }
 
-if (import.meta.main) {
+if (isMainModule(import.meta)) {
   try {
     const { values } = parseArgs({ options: { out: { type: 'string' }, project: { type: 'string' } } });
     if (!values.out || !values.project) throw new Error('receipt verification requires --out and --project');

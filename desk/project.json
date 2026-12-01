@@ -15,7 +15,7 @@
     }
   ],
   "sandbox": {
-    "image": "ghcr.io/loopfunder/lean4-sandbox:v4.14.0@sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "image": "ghcr.io/loopfunder/proof-library-sandbox:v4.14.0@sha256:96b24a93021511f153a634d50c47a037d4eb93b6716d610ed0fa5c145c2091b3",
     "stage": "lean-proof",
     "timeout_seconds": 180,
     "memory_mb": 2048,

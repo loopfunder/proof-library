@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 import { lstatSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
-import { computeBundleDigest, decodeUtf8, ITEM_ID_RE, readBaseJson, safeText } from './lib/common.mjs';
+import { computeBundleDigest, decodeUtf8, isMainModule, ITEM_ID_RE, readBaseJson, safeText } from './lib/common.mjs';
 import { STAGE, verifyProofBundle } from './lean-proof.mjs';
 
 function loadInputDir(root, prefix = '') {
@@ -59,7 +59,7 @@ export function main(argv = process.argv.slice(2)) {
   return verdict.accepted ? 0 : 1;
 }
 
-if (import.meta.main) {
+if (isMainModule(import.meta)) {
   try {
     process.exitCode = main();
   } catch (error) {
