@@ -1,0 +1,42 @@
+{
+  "item_id": "t035",
+  "title": "Every Group of Exponent Two Is Abelian",
+  "brief": "Every Group of Exponent Two Is Abelian (Algebra, Standard tier).\n\nProve the beloved undergraduate algebra gem that any group in which every element squares to the identity must be commutative.\n\nFrozen declaration name: exponent_two_abelian\n\nFrozen theorem statement (must match verbatim):\ntheorem exponent_two_abelian : ∀ {G : Type} (mul : G → G → G) (e : G), (∀ x y z, mul (mul x y) z = mul x (mul y z)) → (∀ x, mul e x = x ∧ mul x e = x) → (∀ x, mul x x = e) → ∀ a b, mul a b = mul b a\n\nSubmit a Lean 4 proof bundle inside proofs/t035/ with entry file proofs/t035/Proof.lean (optional helper .lean files allowed, up to 16 files and 512 KB total).\nYour name on the theorem you proved.",
+  "acceptance": "1. Bundle lives strictly inside proofs/t035/ with Proof.lean as entry file (no dot-directories, symlinks, or executable bits).\n2. Pinned Lean 4.14.0 kernel (Init only, no Mathlib) compiles Proof.lean and base VerifyHarness.lean with exit code 0.\n3. Theorem exponent_two_abelian has the exact frozen type: ∀ {G : Type} (mul : G → G → G) (e : G), (∀ x y z, mul (mul x y) z = mul x (mul y z)) → (∀ x, mul e x = x ∧ mul x e = x) → (∀ x, mul x x = e) → ∀ a b, mul a b = mul b a\n4. Zero sorry/admit, zero custom axioms, zero unsafe/FFI/metaprogramming; #print axioms subset of [propext, Quot.sound].\n5. At least 8 substantive Lean lines.",
+  "slot_path": "proofs/t035",
+  "slot_kind": "bundle",
+  "check_kind": "auto",
+  "points": 3,
+  "depends_on": [],
+  "spec": {
+    "tier": "standard",
+    "branch": "Algebra",
+    "declaration_name": "exponent_two_abelian",
+    "statement_display": "(forall x, x * x = e) implies forall a b, a * b = b * a",
+    "preamble": "",
+    "statement": "∀ {G : Type} (mul : G → G → G) (e : G), (∀ x y z, mul (mul x y) z = mul x (mul y z)) → (∀ x, mul e x = x ∧ mul x e = x) → (∀ x, mul x x = e) → ∀ a b, mul a b = mul b a",
+    "allowed_axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "min_proof_lines": 8,
+    "max_files": 16,
+    "max_bytes": 524288
+  },
+  "detail": {
+    "summary": "Prove the beloved undergraduate algebra gem that any group in which every element squares to the identity must be commutative.",
+    "tier": "standard",
+    "effort": {
+      "minutes": 15,
+      "model": "standard",
+      "why": "Use (ab)(ab) = e and multiply on the left by a and on the right by b."
+    },
+    "preview": "thumbs/slot-t035.svg",
+    "needs": [
+      "Entry file proofs/t035/Proof.lean proving exponent_two_abelian",
+      "Exact frozen statement: (forall x, x * x = e) implies forall a b, a * b = b * a",
+      "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+      "Allowed axioms only: propext, Quot.sound"
+    ]
+  }
+}

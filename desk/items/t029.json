@@ -1,0 +1,42 @@
+{
+  "item_id": "t029",
+  "title": "AM-GM for Four Natural Numbers",
+  "brief": "AM-GM for Four Natural Numbers (Inequalities, Standard tier).\n\nProve the four-variable power-mean / AM-GM inequality by iterating the two-variable square inequality without fractions.\n\nFrozen declaration name: am_gm_four_nat\n\nFrozen theorem statement (must match verbatim):\ntheorem am_gm_four_nat : ∀ a b c d : Nat, 4 * (a * b * c * d) ≤ a ^ 4 + b ^ 4 + c ^ 4 + d ^ 4\n\nSubmit a Lean 4 proof bundle inside proofs/t029/ with entry file proofs/t029/Proof.lean (optional helper .lean files allowed, up to 16 files and 512 KB total).\nYour name on the theorem you proved.",
+  "acceptance": "1. Bundle lives strictly inside proofs/t029/ with Proof.lean as entry file (no dot-directories, symlinks, or executable bits).\n2. Pinned Lean 4.14.0 kernel (Init only, no Mathlib) compiles Proof.lean and base VerifyHarness.lean with exit code 0.\n3. Theorem am_gm_four_nat has the exact frozen type: ∀ a b c d : Nat, 4 * (a * b * c * d) ≤ a ^ 4 + b ^ 4 + c ^ 4 + d ^ 4\n4. Zero sorry/admit, zero custom axioms, zero unsafe/FFI/metaprogramming; #print axioms subset of [propext, Quot.sound].\n5. At least 8 substantive Lean lines.",
+  "slot_path": "proofs/t029",
+  "slot_kind": "bundle",
+  "check_kind": "auto",
+  "points": 2,
+  "depends_on": [],
+  "spec": {
+    "tier": "standard",
+    "branch": "Inequalities",
+    "declaration_name": "am_gm_four_nat",
+    "statement_display": "4 * a * b * c * d <= (a^4 + b^4 + c^4 + d^4)",
+    "preamble": "",
+    "statement": "∀ a b c d : Nat, 4 * (a * b * c * d) ≤ a ^ 4 + b ^ 4 + c ^ 4 + d ^ 4",
+    "allowed_axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "min_proof_lines": 8,
+    "max_files": 16,
+    "max_bytes": 524288
+  },
+  "detail": {
+    "summary": "Prove the four-variable power-mean / AM-GM inequality by iterating the two-variable square inequality without fractions.",
+    "tier": "standard",
+    "effort": {
+      "minutes": 18,
+      "model": "standard",
+      "why": "Apply 2xy <= x^2 + y^2 twice to (a^2, b^2), (c^2, d^2), and (ab, cd)."
+    },
+    "preview": "thumbs/slot-t029.svg",
+    "needs": [
+      "Entry file proofs/t029/Proof.lean proving am_gm_four_nat",
+      "Exact frozen statement: 4 * a * b * c * d <= (a^4 + b^4 + c^4 + d^4)",
+      "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+      "Allowed axioms only: propext, Quot.sound"
+    ]
+  }
+}

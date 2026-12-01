@@ -1,0 +1,42 @@
+{
+  "item_id": "t017",
+  "title": "Sum of the First n Fibonacci Numbers",
+  "brief": "Sum of the First n Fibonacci Numbers (Combinatorics, Starter tier).\n\nProve that summing Fibonacci numbers from F_0 through F_n yields F_(n+2) - 1. This opens the Combinatorics wing of the theorem wall.\n\nFrozen declaration name: sum_fib_eq\n\nFrozen base definitions (include verbatim or import via base conventions):\ndef fib : Nat -> Nat\n  | 0 => 0\n  | 1 => 1\n  | n + 2 => fib (n + 1) + fib n\n\ndef sumFib : Nat -> Nat\n  | 0 => fib 0\n  | n + 1 => sumFib n + fib (n + 1)\n\nFrozen theorem statement (must match verbatim):\ntheorem sum_fib_eq : ∀ n : Nat, sumFib n + 1 = fib (n + 2)\n\nSubmit a Lean 4 proof bundle inside proofs/t017/ with entry file proofs/t017/Proof.lean (optional helper .lean files allowed, up to 16 files and 512 KB total).\nYour name on the theorem you proved.",
+  "acceptance": "1. Bundle lives strictly inside proofs/t017/ with Proof.lean as entry file (no dot-directories, symlinks, or executable bits).\n2. Pinned Lean 4.14.0 kernel (Init only, no Mathlib) compiles Proof.lean and base VerifyHarness.lean with exit code 0.\n3. Theorem sum_fib_eq has the exact frozen type: ∀ n : Nat, sumFib n + 1 = fib (n + 2)\n4. Zero sorry/admit, zero custom axioms, zero unsafe/FFI/metaprogramming; #print axioms subset of [propext, Quot.sound].\n5. At least 5 substantive Lean lines.",
+  "slot_path": "proofs/t017",
+  "slot_kind": "bundle",
+  "check_kind": "auto",
+  "points": 1,
+  "depends_on": [],
+  "spec": {
+    "tier": "starter",
+    "branch": "Combinatorics",
+    "declaration_name": "sum_fib_eq",
+    "statement_display": "sum_{k=0}^{n} F_k + 1 = F_{n+2}",
+    "preamble": "def fib : Nat -> Nat\n  | 0 => 0\n  | 1 => 1\n  | n + 2 => fib (n + 1) + fib n\n\ndef sumFib : Nat -> Nat\n  | 0 => fib 0\n  | n + 1 => sumFib n + fib (n + 1)",
+    "statement": "∀ n : Nat, sumFib n + 1 = fib (n + 2)",
+    "allowed_axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "min_proof_lines": 5,
+    "max_files": 16,
+    "max_bytes": 524288
+  },
+  "detail": {
+    "summary": "Prove that summing Fibonacci numbers from F_0 through F_n yields F_(n+2) - 1. This opens the Combinatorics wing of the theorem wall.",
+    "tier": "starter",
+    "effort": {
+      "minutes": 8,
+      "model": "light",
+      "why": "Direct induction unfolding fib (n + 3)."
+    },
+    "preview": "thumbs/slot-t017.svg",
+    "needs": [
+      "Entry file proofs/t017/Proof.lean proving sum_fib_eq",
+      "Exact frozen statement: sum_{k=0}^{n} F_k + 1 = F_{n+2}",
+      "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+      "Allowed axioms only: propext, Quot.sound"
+    ]
+  }
+}

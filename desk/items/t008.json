@@ -1,0 +1,42 @@
+{
+  "item_id": "t008",
+  "title": "Even Square Implies Even Root",
+  "brief": "Even Square Implies Even Root (Number Theory, Starter tier).\n\nProve that if the square of a natural number is even then the number itself is even. This clean standalone lemma is the engine inside elementary irrationality proofs.\n\nFrozen declaration name: even_of_even_sq\n\nFrozen theorem statement (must match verbatim):\ntheorem even_of_even_sq : ∀ n : Nat, (∃ k : Nat, n * n = 2 * k) → ∃ m : Nat, n = 2 * m\n\nSubmit a Lean 4 proof bundle inside proofs/t008/ with entry file proofs/t008/Proof.lean (optional helper .lean files allowed, up to 16 files and 512 KB total).\nYour name on the theorem you proved.",
+  "acceptance": "1. Bundle lives strictly inside proofs/t008/ with Proof.lean as entry file (no dot-directories, symlinks, or executable bits).\n2. Pinned Lean 4.14.0 kernel (Init only, no Mathlib) compiles Proof.lean and base VerifyHarness.lean with exit code 0.\n3. Theorem even_of_even_sq has the exact frozen type: ∀ n : Nat, (∃ k : Nat, n * n = 2 * k) → ∃ m : Nat, n = 2 * m\n4. Zero sorry/admit, zero custom axioms, zero unsafe/FFI/metaprogramming; #print axioms subset of [propext, Quot.sound].\n5. At least 5 substantive Lean lines.",
+  "slot_path": "proofs/t008",
+  "slot_kind": "bundle",
+  "check_kind": "auto",
+  "points": 1,
+  "depends_on": [],
+  "spec": {
+    "tier": "starter",
+    "branch": "Number Theory",
+    "declaration_name": "even_of_even_sq",
+    "statement_display": "2 | n^2 implies 2 | n",
+    "preamble": "",
+    "statement": "∀ n : Nat, (∃ k : Nat, n * n = 2 * k) → ∃ m : Nat, n = 2 * m",
+    "allowed_axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "min_proof_lines": 5,
+    "max_files": 16,
+    "max_bytes": 524288
+  },
+  "detail": {
+    "summary": "Prove that if the square of a natural number is even then the number itself is even. This clean standalone lemma is the engine inside elementary irrationality proofs.",
+    "tier": "starter",
+    "effort": {
+      "minutes": 8,
+      "model": "light",
+      "why": "Split on n % 2 and rule out the odd remainder case."
+    },
+    "preview": "thumbs/slot-t008.svg",
+    "needs": [
+      "Entry file proofs/t008/Proof.lean proving even_of_even_sq",
+      "Exact frozen statement: 2 | n^2 implies 2 | n",
+      "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+      "Allowed axioms only: propext, Quot.sound"
+    ]
+  }
+}

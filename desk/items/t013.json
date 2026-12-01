@@ -1,0 +1,42 @@
+{
+  "item_id": "t013",
+  "title": "De Morgan Laws for Quantifiers (Universal Negation)",
+  "brief": "De Morgan Laws for Quantifiers (Universal Negation) (Logic & Sets, Starter tier).\n\nProve constructively that the negation of an existential statement is equivalent to universal negation. It requires no classical axioms.\n\nFrozen declaration name: not_exists_iff_forall_not\n\nFrozen theorem statement (must match verbatim):\ntheorem not_exists_iff_forall_not : ∀ {α : Type} (P : α → Prop), (¬ ∃ x : α, P x) ↔ ∀ x : α, ¬ P x\n\nSubmit a Lean 4 proof bundle inside proofs/t013/ with entry file proofs/t013/Proof.lean (optional helper .lean files allowed, up to 16 files and 512 KB total).\nYour name on the theorem you proved.",
+  "acceptance": "1. Bundle lives strictly inside proofs/t013/ with Proof.lean as entry file (no dot-directories, symlinks, or executable bits).\n2. Pinned Lean 4.14.0 kernel (Init only, no Mathlib) compiles Proof.lean and base VerifyHarness.lean with exit code 0.\n3. Theorem not_exists_iff_forall_not has the exact frozen type: ∀ {α : Type} (P : α → Prop), (¬ ∃ x : α, P x) ↔ ∀ x : α, ¬ P x\n4. Zero sorry/admit, zero custom axioms, zero unsafe/FFI/metaprogramming; #print axioms subset of [propext, Quot.sound].\n5. At least 4 substantive Lean lines.",
+  "slot_path": "proofs/t013",
+  "slot_kind": "bundle",
+  "check_kind": "auto",
+  "points": 1,
+  "depends_on": [],
+  "spec": {
+    "tier": "starter",
+    "branch": "Logic & Sets",
+    "declaration_name": "not_exists_iff_forall_not",
+    "statement_display": "(not exists x, P x) <-> (forall x, not P x)",
+    "preamble": "",
+    "statement": "∀ {α : Type} (P : α → Prop), (¬ ∃ x : α, P x) ↔ ∀ x : α, ¬ P x",
+    "allowed_axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "min_proof_lines": 4,
+    "max_files": 16,
+    "max_bytes": 524288
+  },
+  "detail": {
+    "summary": "Prove constructively that the negation of an existential statement is equivalent to universal negation. It requires no classical axioms.",
+    "tier": "starter",
+    "effort": {
+      "minutes": 5,
+      "model": "light",
+      "why": "Pure constructive predicate-logic equivalence."
+    },
+    "preview": "thumbs/slot-t013.svg",
+    "needs": [
+      "Entry file proofs/t013/Proof.lean proving not_exists_iff_forall_not",
+      "Exact frozen statement: (not exists x, P x) <-> (forall x, not P x)",
+      "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+      "Allowed axioms only: propext, Quot.sound"
+    ]
+  }
+}

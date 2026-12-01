@@ -1,0 +1,42 @@
+{
+  "item_id": "t015",
+  "title": "AM-GM Inequality for Two Natural Numbers",
+  "brief": "AM-GM Inequality for Two Natural Numbers (Inequalities, Starter tier).\n\nProve the two-variable arithmetic-geometric mean inequality over natural numbers: 2ab <= a^2 + b^2. It opens the Inequalities wing of the wall.\n\nFrozen declaration name: am_gm_two_nat\n\nFrozen theorem statement (must match verbatim):\ntheorem am_gm_two_nat : ∀ a b : Nat, 2 * (a * b) ≤ a * a + b * b\n\nSubmit a Lean 4 proof bundle inside proofs/t015/ with entry file proofs/t015/Proof.lean (optional helper .lean files allowed, up to 16 files and 512 KB total).\nYour name on the theorem you proved.",
+  "acceptance": "1. Bundle lives strictly inside proofs/t015/ with Proof.lean as entry file (no dot-directories, symlinks, or executable bits).\n2. Pinned Lean 4.14.0 kernel (Init only, no Mathlib) compiles Proof.lean and base VerifyHarness.lean with exit code 0.\n3. Theorem am_gm_two_nat has the exact frozen type: ∀ a b : Nat, 2 * (a * b) ≤ a * a + b * b\n4. Zero sorry/admit, zero custom axioms, zero unsafe/FFI/metaprogramming; #print axioms subset of [propext, Quot.sound].\n5. At least 5 substantive Lean lines.",
+  "slot_path": "proofs/t015",
+  "slot_kind": "bundle",
+  "check_kind": "auto",
+  "points": 1,
+  "depends_on": [],
+  "spec": {
+    "tier": "starter",
+    "branch": "Inequalities",
+    "declaration_name": "am_gm_two_nat",
+    "statement_display": "2 * a * b <= a^2 + b^2",
+    "preamble": "",
+    "statement": "∀ a b : Nat, 2 * (a * b) ≤ a * a + b * b",
+    "allowed_axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "min_proof_lines": 5,
+    "max_files": 16,
+    "max_bytes": 524288
+  },
+  "detail": {
+    "summary": "Prove the two-variable arithmetic-geometric mean inequality over natural numbers: 2ab <= a^2 + b^2. It opens the Inequalities wing of the wall.",
+    "tier": "starter",
+    "effort": {
+      "minutes": 8,
+      "model": "light",
+      "why": "Split on a <= b vs b <= a and expand (b - a)^2 >= 0."
+    },
+    "preview": "thumbs/slot-t015.svg",
+    "needs": [
+      "Entry file proofs/t015/Proof.lean proving am_gm_two_nat",
+      "Exact frozen statement: 2 * a * b <= a^2 + b^2",
+      "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+      "Allowed axioms only: propext, Quot.sound"
+    ]
+  }
+}

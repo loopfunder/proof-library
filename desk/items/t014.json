@@ -1,0 +1,43 @@
+{
+  "item_id": "t014",
+  "title": "Peirce's Law in Classical Logic",
+  "brief": "Peirce's Law in Classical Logic (Logic & Sets, Starter tier).\n\nProve Peirce's law, the classic tautology separating classical propositional logic from intuitionistic logic.\n\nFrozen declaration name: peirce_law\n\nFrozen theorem statement (must match verbatim):\ntheorem peirce_law : ∀ P Q : Prop, ((P → Q) → P) → P\n\nSubmit a Lean 4 proof bundle inside proofs/t014/ with entry file proofs/t014/Proof.lean (optional helper .lean files allowed, up to 16 files and 512 KB total).\nYour name on the theorem you proved.",
+  "acceptance": "1. Bundle lives strictly inside proofs/t014/ with Proof.lean as entry file (no dot-directories, symlinks, or executable bits).\n2. Pinned Lean 4.14.0 kernel (Init only, no Mathlib) compiles Proof.lean and base VerifyHarness.lean with exit code 0.\n3. Theorem peirce_law has the exact frozen type: ∀ P Q : Prop, ((P → Q) → P) → P\n4. Zero sorry/admit, zero custom axioms, zero unsafe/FFI/metaprogramming; #print axioms subset of [propext, Classical.choice, Quot.sound].\n5. At least 4 substantive Lean lines.",
+  "slot_path": "proofs/t014",
+  "slot_kind": "bundle",
+  "check_kind": "auto",
+  "points": 1,
+  "depends_on": [],
+  "spec": {
+    "tier": "starter",
+    "branch": "Logic & Sets",
+    "declaration_name": "peirce_law",
+    "statement_display": "((P -> Q) -> P) -> P",
+    "preamble": "",
+    "statement": "∀ P Q : Prop, ((P → Q) → P) → P",
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "min_proof_lines": 4,
+    "max_files": 16,
+    "max_bytes": 524288
+  },
+  "detail": {
+    "summary": "Prove Peirce's law, the classic tautology separating classical propositional logic from intuitionistic logic.",
+    "tier": "starter",
+    "effort": {
+      "minutes": 5,
+      "model": "light",
+      "why": "Single case split on Classical.em P."
+    },
+    "preview": "thumbs/slot-t014.svg",
+    "needs": [
+      "Entry file proofs/t014/Proof.lean proving peirce_law",
+      "Exact frozen statement: ((P -> Q) -> P) -> P",
+      "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+      "Allowed axioms only: propext, Classical.choice, Quot.sound"
+    ]
+  }
+}

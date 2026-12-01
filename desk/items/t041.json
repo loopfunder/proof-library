@@ -1,0 +1,43 @@
+{
+  "item_id": "t041",
+  "title": "Cantor-Schröder-Bernstein Theorem",
+  "brief": "Cantor-Schröder-Bernstein Theorem (Logic & Sets, Showcase tier).\n\nProve the Cantor-Schröder-Bernstein theorem: mutual injections between two types imply the existence of a bijection. Uses classical choice and Knaster-Tarski fixed points.\n\nFrozen declaration name: schroeder_bernstein\n\nFrozen base definitions (include verbatim or import via base conventions):\ndef IsInj {α β : Type} (f : α → β) : Prop := ∀ x y, f x = f y → x = y\ndef IsSurj {α β : Type} (f : α → β) : Prop := ∀ y, ∃ x, f x = y\ndef IsBij {α β : Type} (f : α → β) : Prop := IsInj f ∧ IsSurj f\n\nFrozen theorem statement (must match verbatim):\ntheorem schroeder_bernstein : ∀ {α β : Type} (f : α → β) (g : β → α), IsInj f → IsInj g → ∃ h : α → β, IsBij h\n\nSubmit a Lean 4 proof bundle inside proofs/t041/ with entry file proofs/t041/Proof.lean (optional helper .lean files allowed, up to 16 files and 512 KB total).\nYour name on the theorem you proved.",
+  "acceptance": "1. Bundle lives strictly inside proofs/t041/ with Proof.lean as entry file (no dot-directories, symlinks, or executable bits).\n2. Pinned Lean 4.14.0 kernel (Init only, no Mathlib) compiles Proof.lean and base VerifyHarness.lean with exit code 0.\n3. Theorem schroeder_bernstein has the exact frozen type: ∀ {α β : Type} (f : α → β) (g : β → α), IsInj f → IsInj g → ∃ h : α → β, IsBij h\n4. Zero sorry/admit, zero custom axioms, zero unsafe/FFI/metaprogramming; #print axioms subset of [propext, Classical.choice, Quot.sound].\n5. At least 22 substantive Lean lines.",
+  "slot_path": "proofs/t041",
+  "slot_kind": "bundle",
+  "check_kind": "auto",
+  "points": 7,
+  "depends_on": [],
+  "spec": {
+    "tier": "showcase",
+    "branch": "Logic & Sets",
+    "declaration_name": "schroeder_bernstein",
+    "statement_display": "Injections A -> B and B -> A yield a bijection A <-> B",
+    "preamble": "def IsInj {α β : Type} (f : α → β) : Prop := ∀ x y, f x = f y → x = y\ndef IsSurj {α β : Type} (f : α → β) : Prop := ∀ y, ∃ x, f x = y\ndef IsBij {α β : Type} (f : α → β) : Prop := IsInj f ∧ IsSurj f",
+    "statement": "∀ {α β : Type} (f : α → β) (g : β → α), IsInj f → IsInj g → ∃ h : α → β, IsBij h",
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "min_proof_lines": 22,
+    "max_files": 16,
+    "max_bytes": 524288
+  },
+  "detail": {
+    "summary": "Prove the Cantor-Schröder-Bernstein theorem: mutual injections between two types imply the existence of a bijection. Uses classical choice and Knaster-Tarski fixed points.",
+    "tier": "showcase",
+    "effort": {
+      "minutes": 60,
+      "model": "heavy",
+      "why": "Build the Knaster-Tarski fixed point set S = (A \\ g(B)) U g(f(S)) and glue f on S with g^(-1) outside S."
+    },
+    "preview": "thumbs/slot-t041.svg",
+    "needs": [
+      "Entry file proofs/t041/Proof.lean proving schroeder_bernstein",
+      "Exact frozen statement: Injections A -> B and B -> A yield a bijection A <-> B",
+      "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+      "Allowed axioms only: propext, Classical.choice, Quot.sound"
+    ]
+  }
+}

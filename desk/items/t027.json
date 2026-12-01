@@ -1,0 +1,42 @@
+{
+  "item_id": "t027",
+  "title": "Fermat's Two-Square Obstruction Mod 4",
+  "brief": "Fermat's Two-Square Obstruction Mod 4 (Number Theory, Standard tier).\n\nProve that no number congruent to 3 modulo 4 can be written as the sum of two integer squares.\n\nFrozen declaration name: no_sum_two_sq_mod_four_three\n\nFrozen theorem statement (must match verbatim):\ntheorem no_sum_two_sq_mod_four_three : ∀ a b : Nat, (a * a + b * b) % 4 ≠ 3\n\nSubmit a Lean 4 proof bundle inside proofs/t027/ with entry file proofs/t027/Proof.lean (optional helper .lean files allowed, up to 16 files and 512 KB total).\nYour name on the theorem you proved.",
+  "acceptance": "1. Bundle lives strictly inside proofs/t027/ with Proof.lean as entry file (no dot-directories, symlinks, or executable bits).\n2. Pinned Lean 4.14.0 kernel (Init only, no Mathlib) compiles Proof.lean and base VerifyHarness.lean with exit code 0.\n3. Theorem no_sum_two_sq_mod_four_three has the exact frozen type: ∀ a b : Nat, (a * a + b * b) % 4 ≠ 3\n4. Zero sorry/admit, zero custom axioms, zero unsafe/FFI/metaprogramming; #print axioms subset of [propext, Quot.sound].\n5. At least 6 substantive Lean lines.",
+  "slot_path": "proofs/t027",
+  "slot_kind": "bundle",
+  "check_kind": "auto",
+  "points": 2,
+  "depends_on": [],
+  "spec": {
+    "tier": "standard",
+    "branch": "Number Theory",
+    "declaration_name": "no_sum_two_sq_mod_four_three",
+    "statement_display": "(a^2 + b^2) % 4 != 3 for all a, b : Nat",
+    "preamble": "",
+    "statement": "∀ a b : Nat, (a * a + b * b) % 4 ≠ 3",
+    "allowed_axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "min_proof_lines": 6,
+    "max_files": 16,
+    "max_bytes": 524288
+  },
+  "detail": {
+    "summary": "Prove that no number congruent to 3 modulo 4 can be written as the sum of two integer squares.",
+    "tier": "standard",
+    "effort": {
+      "minutes": 12,
+      "model": "light",
+      "why": "Check all 4x4 residue pairs modulo 4."
+    },
+    "preview": "thumbs/slot-t027.svg",
+    "needs": [
+      "Entry file proofs/t027/Proof.lean proving no_sum_two_sq_mod_four_three",
+      "Exact frozen statement: (a^2 + b^2) % 4 != 3 for all a, b : Nat",
+      "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+      "Allowed axioms only: propext, Quot.sound"
+    ]
+  }
+}

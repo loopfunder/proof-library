@@ -1,0 +1,43 @@
+{
+  "item_id": "t038",
+  "title": "Wilson's Theorem (Forward Direction)",
+  "brief": "Wilson's Theorem (Forward Direction) (Number Theory, Showcase tier).\n\nProve Wilson's theorem: for every prime p, (p - 1)! is congruent to -1 modulo p. Requires pairing modular inverses and proving only 1 and p - 1 are self-inverse.\n\nFrozen declaration name: wilson_theorem\n\nFrozen base definitions (include verbatim or import via base conventions):\ndef IsPrime (p : Nat) : Prop := 2 ≤ p ∧ ∀ d : Nat, d ∣ p → d = 1 ∨ d = p\n\ndef fact : Nat -> Nat\n  | 0 => 1\n  | n + 1 => (n + 1) * fact n\n\nFrozen theorem statement (must match verbatim):\ntheorem wilson_theorem : ∀ p : Nat, IsPrime p → fact (p - 1) % p = p - 1\n\nSubmit a Lean 4 proof bundle inside proofs/t038/ with entry file proofs/t038/Proof.lean (optional helper .lean files allowed, up to 16 files and 512 KB total).\nYour name on the theorem you proved.",
+  "acceptance": "1. Bundle lives strictly inside proofs/t038/ with Proof.lean as entry file (no dot-directories, symlinks, or executable bits).\n2. Pinned Lean 4.14.0 kernel (Init only, no Mathlib) compiles Proof.lean and base VerifyHarness.lean with exit code 0.\n3. Theorem wilson_theorem has the exact frozen type: ∀ p : Nat, IsPrime p → fact (p - 1) % p = p - 1\n4. Zero sorry/admit, zero custom axioms, zero unsafe/FFI/metaprogramming; #print axioms subset of [propext, Classical.choice, Quot.sound].\n5. At least 25 substantive Lean lines.",
+  "slot_path": "proofs/t038",
+  "slot_kind": "bundle",
+  "check_kind": "auto",
+  "points": 7,
+  "depends_on": [],
+  "spec": {
+    "tier": "showcase",
+    "branch": "Number Theory",
+    "declaration_name": "wilson_theorem",
+    "statement_display": "For prime p, (p - 1)! % p = p - 1",
+    "preamble": "def IsPrime (p : Nat) : Prop := 2 ≤ p ∧ ∀ d : Nat, d ∣ p → d = 1 ∨ d = p\n\ndef fact : Nat -> Nat\n  | 0 => 1\n  | n + 1 => (n + 1) * fact n",
+    "statement": "∀ p : Nat, IsPrime p → fact (p - 1) % p = p - 1",
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "min_proof_lines": 25,
+    "max_files": 16,
+    "max_bytes": 524288
+  },
+  "detail": {
+    "summary": "Prove Wilson's theorem: for every prime p, (p - 1)! is congruent to -1 modulo p. Requires pairing modular inverses and proving only 1 and p - 1 are self-inverse.",
+    "tier": "showcase",
+    "effort": {
+      "minutes": 60,
+      "model": "heavy",
+      "why": "Pair every residue 2..p-2 with its distinct modular inverse modulo p."
+    },
+    "preview": "thumbs/slot-t038.svg",
+    "needs": [
+      "Entry file proofs/t038/Proof.lean proving wilson_theorem",
+      "Exact frozen statement: For prime p, (p - 1)! % p = p - 1",
+      "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+      "Allowed axioms only: propext, Classical.choice, Quot.sound"
+    ]
+  }
+}

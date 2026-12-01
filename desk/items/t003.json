@@ -1,0 +1,42 @@
+{
+  "item_id": "t003",
+  "title": "Cantor's Diagonal Theorem",
+  "brief": "Cantor's Diagonal Theorem (Logic & Sets, Showcase tier).\n\nProve that no set maps surjectively onto its power set, using the diagonal predicate x => ¬ f x x. This seed opens the Logic and Sets wing and demonstrates a short, airtight diagonal proof with zero classical axioms.\n\nFrozen declaration name: cantor_no_surjection\n\nFrozen theorem statement (must match verbatim):\ntheorem cantor_no_surjection : ∀ (α : Type) (f : α → α → Prop), ¬ ∀ g : α → Prop, ∃ x : α, f x = g\n\nSubmit a Lean 4 proof bundle inside proofs/t003/ with entry file proofs/t003/Proof.lean (optional helper .lean files allowed, up to 16 files and 512 KB total).\nYour name on the theorem you proved.",
+  "acceptance": "1. Bundle lives strictly inside proofs/t003/ with Proof.lean as entry file (no dot-directories, symlinks, or executable bits).\n2. Pinned Lean 4.14.0 kernel (Init only, no Mathlib) compiles Proof.lean and base VerifyHarness.lean with exit code 0.\n3. Theorem cantor_no_surjection has the exact frozen type: ∀ (α : Type) (f : α → α → Prop), ¬ ∀ g : α → Prop, ∃ x : α, f x = g\n4. Zero sorry/admit, zero custom axioms, zero unsafe/FFI/metaprogramming; #print axioms subset of [propext, Quot.sound].\n5. At least 8 substantive Lean lines.",
+  "slot_path": "proofs/t003",
+  "slot_kind": "bundle",
+  "check_kind": "auto",
+  "points": 5,
+  "depends_on": [],
+  "spec": {
+    "tier": "showcase",
+    "branch": "Logic & Sets",
+    "declaration_name": "cantor_no_surjection",
+    "statement_display": "No function f : A -> (A -> Prop) is surjective",
+    "preamble": "",
+    "statement": "∀ (α : Type) (f : α → α → Prop), ¬ ∀ g : α → Prop, ∃ x : α, f x = g",
+    "allowed_axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "min_proof_lines": 8,
+    "max_files": 16,
+    "max_bytes": 524288
+  },
+  "detail": {
+    "summary": "Prove that no set maps surjectively onto its power set, using the diagonal predicate x => ¬ f x x. This seed opens the Logic and Sets wing and demonstrates a short, airtight diagonal proof with zero classical axioms.",
+    "tier": "showcase",
+    "effort": {
+      "minutes": 15,
+      "model": "standard",
+      "why": "Constructive diagonalization plus functional extensionality via congrFun."
+    },
+    "preview": "thumbs/t003.svg",
+    "needs": [
+      "Entry file proofs/t003/Proof.lean proving cantor_no_surjection",
+      "Exact frozen statement: No function f : A -> (A -> Prop) is surjective",
+      "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+      "Allowed axioms only: propext, Quot.sound"
+    ]
+  }
+}

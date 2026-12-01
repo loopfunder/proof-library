@@ -1,0 +1,42 @@
+{
+  "item_id": "t002",
+  "title": "Irrationality of the Square Root of Two",
+  "brief": "Irrationality of the Square Root of Two (Number Theory, Standard tier).\n\nProve the classic Pythagorean theorem that no positive natural numbers satisfy a^2 = 2 b^2. As the standard-tier seed, it shows how strong induction and parity arguments fit cleanly into pure Lean 4 Init.\n\nFrozen declaration name: sqrt_two_irrational\n\nFrozen theorem statement (must match verbatim):\ntheorem sqrt_two_irrational : ∀ a b : Nat, a * a = 2 * (b * b) → b = 0\n\nSubmit a Lean 4 proof bundle inside proofs/t002/ with entry file proofs/t002/Proof.lean (optional helper .lean files allowed, up to 16 files and 512 KB total).\nYour name on the theorem you proved.",
+  "acceptance": "1. Bundle lives strictly inside proofs/t002/ with Proof.lean as entry file (no dot-directories, symlinks, or executable bits).\n2. Pinned Lean 4.14.0 kernel (Init only, no Mathlib) compiles Proof.lean and base VerifyHarness.lean with exit code 0.\n3. Theorem sqrt_two_irrational has the exact frozen type: ∀ a b : Nat, a * a = 2 * (b * b) → b = 0\n4. Zero sorry/admit, zero custom axioms, zero unsafe/FFI/metaprogramming; #print axioms subset of [propext, Quot.sound].\n5. At least 10 substantive Lean lines.",
+  "slot_path": "proofs/t002",
+  "slot_kind": "bundle",
+  "check_kind": "auto",
+  "points": 3,
+  "depends_on": [],
+  "spec": {
+    "tier": "standard",
+    "branch": "Number Theory",
+    "declaration_name": "sqrt_two_irrational",
+    "statement_display": "a^2 = 2 * b^2 implies b = 0 for naturals a, b",
+    "preamble": "",
+    "statement": "∀ a b : Nat, a * a = 2 * (b * b) → b = 0",
+    "allowed_axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "min_proof_lines": 10,
+    "max_files": 16,
+    "max_bytes": 524288
+  },
+  "detail": {
+    "summary": "Prove the classic Pythagorean theorem that no positive natural numbers satisfy a^2 = 2 b^2. As the standard-tier seed, it shows how strong induction and parity arguments fit cleanly into pure Lean 4 Init.",
+    "tier": "standard",
+    "effort": {
+      "minutes": 20,
+      "model": "standard",
+      "why": "Strong induction on b combined with parity of squares."
+    },
+    "preview": "thumbs/t002.svg",
+    "needs": [
+      "Entry file proofs/t002/Proof.lean proving sqrt_two_irrational",
+      "Exact frozen statement: a^2 = 2 * b^2 implies b = 0 for naturals a, b",
+      "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+      "Allowed axioms only: propext, Quot.sound"
+    ]
+  }
+}

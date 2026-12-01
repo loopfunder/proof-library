@@ -1,0 +1,42 @@
+{
+  "item_id": "t006",
+  "title": "Product of Two Consecutive Naturals Is Even",
+  "brief": "Product of Two Consecutive Naturals Is Even (Number Theory, Starter tier).\n\nProve that for every natural number n, the product n(n + 1) is divisible by 2. This is a foundational parity lemma reused across binomial and divisibility results.\n\nFrozen declaration name: consecutive_prod_even\n\nFrozen theorem statement (must match verbatim):\ntheorem consecutive_prod_even : ∀ n : Nat, ∃ k : Nat, n * (n + 1) = 2 * k\n\nSubmit a Lean 4 proof bundle inside proofs/t006/ with entry file proofs/t006/Proof.lean (optional helper .lean files allowed, up to 16 files and 512 KB total).\nYour name on the theorem you proved.",
+  "acceptance": "1. Bundle lives strictly inside proofs/t006/ with Proof.lean as entry file (no dot-directories, symlinks, or executable bits).\n2. Pinned Lean 4.14.0 kernel (Init only, no Mathlib) compiles Proof.lean and base VerifyHarness.lean with exit code 0.\n3. Theorem consecutive_prod_even has the exact frozen type: ∀ n : Nat, ∃ k : Nat, n * (n + 1) = 2 * k\n4. Zero sorry/admit, zero custom axioms, zero unsafe/FFI/metaprogramming; #print axioms subset of [propext, Quot.sound].\n5. At least 4 substantive Lean lines.",
+  "slot_path": "proofs/t006",
+  "slot_kind": "bundle",
+  "check_kind": "auto",
+  "points": 1,
+  "depends_on": [],
+  "spec": {
+    "tier": "starter",
+    "branch": "Number Theory",
+    "declaration_name": "consecutive_prod_even",
+    "statement_display": "2 divides n * (n + 1)",
+    "preamble": "",
+    "statement": "∀ n : Nat, ∃ k : Nat, n * (n + 1) = 2 * k",
+    "allowed_axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "min_proof_lines": 4,
+    "max_files": 16,
+    "max_bytes": 524288
+  },
+  "detail": {
+    "summary": "Prove that for every natural number n, the product n(n + 1) is divisible by 2. This is a foundational parity lemma reused across binomial and divisibility results.",
+    "tier": "starter",
+    "effort": {
+      "minutes": 5,
+      "model": "light",
+      "why": "Case split on parity of n or simple induction."
+    },
+    "preview": "thumbs/slot-t006.svg",
+    "needs": [
+      "Entry file proofs/t006/Proof.lean proving consecutive_prod_even",
+      "Exact frozen statement: 2 divides n * (n + 1)",
+      "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+      "Allowed axioms only: propext, Quot.sound"
+    ]
+  }
+}

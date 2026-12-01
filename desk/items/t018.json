@@ -1,0 +1,42 @@
+{
+  "item_id": "t018",
+  "title": "Uniqueness of Identity Element in a Monoid",
+  "brief": "Uniqueness of Identity Element in a Monoid (Algebra, Starter tier).\n\nProve that any binary operation has at most one two-sided identity element. It anchors the abstract Algebra wing of the wall.\n\nFrozen declaration name: monoid_id_unique\n\nFrozen theorem statement (must match verbatim):\ntheorem monoid_id_unique : ∀ {G : Type} (mul : G → G → G) (e1 e2 : G), (∀ x, mul e1 x = x ∧ mul x e1 = x) → (∀ x, mul e2 x = x ∧ mul x e2 = x) → e1 = e2\n\nSubmit a Lean 4 proof bundle inside proofs/t018/ with entry file proofs/t018/Proof.lean (optional helper .lean files allowed, up to 16 files and 512 KB total).\nYour name on the theorem you proved.",
+  "acceptance": "1. Bundle lives strictly inside proofs/t018/ with Proof.lean as entry file (no dot-directories, symlinks, or executable bits).\n2. Pinned Lean 4.14.0 kernel (Init only, no Mathlib) compiles Proof.lean and base VerifyHarness.lean with exit code 0.\n3. Theorem monoid_id_unique has the exact frozen type: ∀ {G : Type} (mul : G → G → G) (e1 e2 : G), (∀ x, mul e1 x = x ∧ mul x e1 = x) → (∀ x, mul e2 x = x ∧ mul x e2 = x) → e1 = e2\n4. Zero sorry/admit, zero custom axioms, zero unsafe/FFI/metaprogramming; #print axioms subset of [propext, Quot.sound].\n5. At least 4 substantive Lean lines.",
+  "slot_path": "proofs/t018",
+  "slot_kind": "bundle",
+  "check_kind": "auto",
+  "points": 1,
+  "depends_on": [],
+  "spec": {
+    "tier": "starter",
+    "branch": "Algebra",
+    "declaration_name": "monoid_id_unique",
+    "statement_display": "Two two-sided identities e1, e2 must be equal",
+    "preamble": "",
+    "statement": "∀ {G : Type} (mul : G → G → G) (e1 e2 : G), (∀ x, mul e1 x = x ∧ mul x e1 = x) → (∀ x, mul e2 x = x ∧ mul x e2 = x) → e1 = e2",
+    "allowed_axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "min_proof_lines": 4,
+    "max_files": 16,
+    "max_bytes": 524288
+  },
+  "detail": {
+    "summary": "Prove that any binary operation has at most one two-sided identity element. It anchors the abstract Algebra wing of the wall.",
+    "tier": "starter",
+    "effort": {
+      "minutes": 5,
+      "model": "light",
+      "why": "Compute e1 = mul e1 e2 = e2 in two rewrites."
+    },
+    "preview": "thumbs/slot-t018.svg",
+    "needs": [
+      "Entry file proofs/t018/Proof.lean proving monoid_id_unique",
+      "Exact frozen statement: Two two-sided identities e1, e2 must be equal",
+      "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+      "Allowed axioms only: propext, Quot.sound"
+    ]
+  }
+}

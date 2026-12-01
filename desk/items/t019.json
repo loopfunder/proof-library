@@ -1,0 +1,42 @@
+{
+  "item_id": "t019",
+  "title": "Uniqueness of Inverses in an Associative Structure",
+  "brief": "Uniqueness of Inverses in an Associative Structure (Algebra, Starter tier).\n\nProve that in any monoid, if an element has both a left inverse and a right inverse then the two inverses are identical.\n\nFrozen declaration name: inv_unique\n\nFrozen theorem statement (must match verbatim):\ntheorem inv_unique : ∀ {G : Type} (mul : G → G → G) (e a b c : G), (∀ x y z, mul (mul x y) z = mul x (mul y z)) → (∀ x, mul e x = x ∧ mul x e = x) → mul b a = e → mul a c = e → b = c\n\nSubmit a Lean 4 proof bundle inside proofs/t019/ with entry file proofs/t019/Proof.lean (optional helper .lean files allowed, up to 16 files and 512 KB total).\nYour name on the theorem you proved.",
+  "acceptance": "1. Bundle lives strictly inside proofs/t019/ with Proof.lean as entry file (no dot-directories, symlinks, or executable bits).\n2. Pinned Lean 4.14.0 kernel (Init only, no Mathlib) compiles Proof.lean and base VerifyHarness.lean with exit code 0.\n3. Theorem inv_unique has the exact frozen type: ∀ {G : Type} (mul : G → G → G) (e a b c : G), (∀ x y z, mul (mul x y) z = mul x (mul y z)) → (∀ x, mul e x = x ∧ mul x e = x) → mul b a = e → mul a c = e → b = c\n4. Zero sorry/admit, zero custom axioms, zero unsafe/FFI/metaprogramming; #print axioms subset of [propext, Quot.sound].\n5. At least 4 substantive Lean lines.",
+  "slot_path": "proofs/t019",
+  "slot_kind": "bundle",
+  "check_kind": "auto",
+  "points": 1,
+  "depends_on": [],
+  "spec": {
+    "tier": "starter",
+    "branch": "Algebra",
+    "declaration_name": "inv_unique",
+    "statement_display": "Left and right inverses of an element coincide",
+    "preamble": "",
+    "statement": "∀ {G : Type} (mul : G → G → G) (e a b c : G), (∀ x y z, mul (mul x y) z = mul x (mul y z)) → (∀ x, mul e x = x ∧ mul x e = x) → mul b a = e → mul a c = e → b = c",
+    "allowed_axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "min_proof_lines": 4,
+    "max_files": 16,
+    "max_bytes": 524288
+  },
+  "detail": {
+    "summary": "Prove that in any monoid, if an element has both a left inverse and a right inverse then the two inverses are identical.",
+    "tier": "starter",
+    "effort": {
+      "minutes": 6,
+      "model": "light",
+      "why": "Rewrite b = mul b e = mul b (mul a c) = mul (mul b a) c = mul e c = c."
+    },
+    "preview": "thumbs/slot-t019.svg",
+    "needs": [
+      "Entry file proofs/t019/Proof.lean proving inv_unique",
+      "Exact frozen statement: Left and right inverses of an element coincide",
+      "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+      "Allowed axioms only: propext, Quot.sound"
+    ]
+  }
+}

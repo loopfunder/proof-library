@@ -1,0 +1,1401 @@
+{
+  "project": "proof-library",
+  "toolchain": "leanprover/lean4:v4.14.0",
+  "capability_rung": 1,
+  "total": 43,
+  "proved": 3,
+  "open": 40,
+  "theorems": [
+    {
+      "id": "t001",
+      "title": "Triangular Number Sum Formula",
+      "branch": "Number Theory",
+      "tier": "starter",
+      "points": 1,
+      "slot_path": "proofs/t001",
+      "declaration_name": "triangular_sum",
+      "statement_display": "2 * sum(0..n) = n * (n + 1)",
+      "preamble": "def sumFirst : Nat -> Nat\n  | 0 => 0\n  | n + 1 => sumFirst n + (n + 1)",
+      "statement": "∀ n : Nat, 2 * sumFirst n = n * (n + 1)",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "summary": "Prove Gauss's closed form for the sum of the first n natural numbers using natural-number arithmetic. This seed opens the Number Theory wing of the wall and establishes the style for induction proofs without external libraries.",
+      "effort": {
+        "minutes": 5,
+        "model": "light",
+        "why": "Direct structural induction on n with standard natural arithmetic."
+      },
+      "needs": [
+        "Entry file proofs/t001/Proof.lean proving triangular_sum",
+        "Exact frozen statement: 2 * sum(0..n) = n * (n + 1)",
+        "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+        "Allowed axioms only: propext, Quot.sound"
+      ],
+      "preview": "thumbs/t001.svg",
+      "status": "proved",
+      "proof": {
+        "author": "proof-library",
+        "seed": true,
+        "bundle_sha256": "fcea20ac3f7d070e7341e969907fefa6cb2360948b69842715de8ad889aa032d",
+        "total_bytes": 519,
+        "total_lines": 14,
+        "file_count": 1,
+        "files": [
+          {
+            "rel": "Proof.lean",
+            "bytes": 519,
+            "lines": 14,
+            "sha256": "09242d42586b8346f3859adfeb8881bb8640905e8f10766f9def38eed526822f",
+            "content": "-- Proof Library Seed t001: Triangular Number Sum Formula\n-- Pure Lean 4.14.0 (Init only), zero sorry, zero classical axioms.\n\ndef sumFirst : Nat -> Nat\n  | 0 => 0\n  | n + 1 => sumFirst n + (n + 1)\n\ntheorem triangular_sum : ∀ n : Nat, 2 * sumFirst n = n * (n + 1) := by\n  intro n\n  induction n with\n  | zero =>\n    rfl\n  | succ k ih =>\n    simp only [sumFirst, Nat.mul_add]\n    rw [ih]\n    have h1 : k * (k + 1) + 2 * (k + 1) = (k + 2) * (k + 1) := by\n      rw [Nat.add_mul]\n    rw [h1, Nat.mul_comm (k + 2) (k + 1)]\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t002",
+      "title": "Irrationality of the Square Root of Two",
+      "branch": "Number Theory",
+      "tier": "standard",
+      "points": 3,
+      "slot_path": "proofs/t002",
+      "declaration_name": "sqrt_two_irrational",
+      "statement_display": "a^2 = 2 * b^2 implies b = 0 for naturals a, b",
+      "preamble": "",
+      "statement": "∀ a b : Nat, a * a = 2 * (b * b) → b = 0",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "summary": "Prove the classic Pythagorean theorem that no positive natural numbers satisfy a^2 = 2 b^2. As the standard-tier seed, it shows how strong induction and parity arguments fit cleanly into pure Lean 4 Init.",
+      "effort": {
+        "minutes": 20,
+        "model": "standard",
+        "why": "Strong induction on b combined with parity of squares."
+      },
+      "needs": [
+        "Entry file proofs/t002/Proof.lean proving sqrt_two_irrational",
+        "Exact frozen statement: a^2 = 2 * b^2 implies b = 0 for naturals a, b",
+        "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+        "Allowed axioms only: propext, Quot.sound"
+      ],
+      "preview": "thumbs/t002.svg",
+      "status": "proved",
+      "proof": {
+        "author": "proof-library",
+        "seed": true,
+        "bundle_sha256": "bbd64eeb9360ea045128beb0f4aa9b599712250e026406c0b27e96383001e172",
+        "total_bytes": 1700,
+        "total_lines": 37,
+        "file_count": 2,
+        "files": [
+          {
+            "rel": "Parity.lean",
+            "bytes": 484,
+            "lines": 11,
+            "sha256": "fef8644e9c2c259571d44cc7cad15c630c25a2e7918d453050f7a0889099e2f2",
+            "content": "-- Helper module for Seed t002: Parity of squares in Nat (Init only).\n\ntheorem even_of_sq_even : ∀ n : Nat, (∃ k : Nat, n * n = 2 * k) → ∃ m : Nat, n = 2 * m := by\n  intro n h\n  rcases h with ⟨k, hk⟩\n  have hmod : n % 2 = 0 ∨ n % 2 = 1 := by omega\n  rcases hmod with h0 | h1\n  · exact ⟨n / 2, by omega⟩\n  · have hodd : n = 2 * (n / 2) + 1 := by omega\n    have hsq : n * n = 2 * (2 * (n / 2) * (n / 2) + 2 * (n / 2)) + 1 := by\n      rw [hodd]\n      omega\n    omega\n"
+          },
+          {
+            "rel": "Proof.lean",
+            "bytes": 1216,
+            "lines": 26,
+            "sha256": "ab923d8424e11be39698e16354ba69e202c3f8b141bc99a706a913b74a627931",
+            "content": "-- Proof Library Seed t002: Irrationality of the Square Root of Two\n-- Multi-file bundle demonstrating sibling helper import (Parity.lean).\nimport Parity\n\ntheorem sqrt_two_irrational : ∀ a b : Nat, a * a = 2 * (b * b) → b = 0 := by\n  intro a b\n  induction b using Nat.strongRecOn generalizing a with\n  | ind b ih =>\n    intro hab\n    cases b with\n    | zero => rfl\n    | succ b' =>\n      have ha_even : ∃ m : Nat, a = 2 * m := even_of_sq_even a ⟨(b' + 1) * (b' + 1), hab⟩\n      rcases ha_even with ⟨a', ha'⟩\n      have hsub : (b' + 1) * (b' + 1) = 2 * (a' * a') := by\n        rw [ha'] at hab\n        have hmul : 2 * a' * (2 * a') = 2 * (2 * (a' * a')) := by\n          rw [Nat.mul_assoc, Nat.mul_left_comm a' 2 a', ← Nat.mul_assoc]\n        omega\n      have hb_even : ∃ k : Nat, b' + 1 = 2 * k := even_of_sq_even (b' + 1) ⟨a' * a', hsub⟩\n      rcases hb_even with ⟨k, hk⟩\n      have hk_lt : k < b' + 1 := by omega\n      have hdesc : a' * a' = 2 * (k * k) := by\n        rw [hk] at hsub\n        have hmul : 2 * k * (2 * k) = 2 * (2 * (k * k)) := by\n          rw [Nat.mul_assoc, Nat.mul_left_comm k 2 k, ← Nat.mul_assoc]\n        omega\n      have hk0 : k = 0 := ih k hk_lt a' hdesc\n      omega\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t003",
+      "title": "Cantor's Diagonal Theorem",
+      "branch": "Logic & Sets",
+      "tier": "showcase",
+      "points": 5,
+      "slot_path": "proofs/t003",
+      "declaration_name": "cantor_no_surjection",
+      "statement_display": "No function f : A -> (A -> Prop) is surjective",
+      "preamble": "",
+      "statement": "∀ (α : Type) (f : α → α → Prop), ¬ ∀ g : α → Prop, ∃ x : α, f x = g",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "summary": "Prove that no set maps surjectively onto its power set, using the diagonal predicate x => ¬ f x x. This seed opens the Logic and Sets wing and demonstrates a short, airtight diagonal proof with zero classical axioms.",
+      "effort": {
+        "minutes": 15,
+        "model": "standard",
+        "why": "Constructive diagonalization plus functional extensionality via congrFun."
+      },
+      "needs": [
+        "Entry file proofs/t003/Proof.lean proving cantor_no_surjection",
+        "Exact frozen statement: No function f : A -> (A -> Prop) is surjective",
+        "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+        "Allowed axioms only: propext, Quot.sound"
+      ],
+      "preview": "thumbs/t003.svg",
+      "status": "proved",
+      "proof": {
+        "author": "proof-library",
+        "seed": true,
+        "bundle_sha256": "22fab145170e217d52b91d453146f972ac5ef14c12c5735a30ea7b6fd73079c6",
+        "total_bytes": 566,
+        "total_lines": 11,
+        "file_count": 1,
+        "files": [
+          {
+            "rel": "Proof.lean",
+            "bytes": 566,
+            "lines": 11,
+            "sha256": "628cafb9a6f61c4de389c4b74924c4d348b6652b850fbc44d6628ea825d552c2",
+            "content": "-- Proof Library Seed t003: Cantor's Diagonal Theorem\n-- Pure constructive Lean 4.14.0 (Init only), zero classical axioms.\n\ntheorem cantor_no_surjection : ∀ (α : Type) (f : α → α → Prop), ¬ ∀ g : α → Prop, ∃ x : α, f x = g := by\n  intro α f hsurj\n  let diag : α → Prop := fun x => ¬ f x x\n  rcases hsurj diag with ⟨c, hc⟩\n  have heq : f c c = ¬ f c c := congrFun hc c\n  have hnot : ¬ f c c := by\n    intro hfcc\n    have hcontra : ¬ f c c := heq ▸ hfcc\n    exact hcontra hfcc\n  have hyes : f c c := heq.symm ▸ hnot\n  exact hnot hyes\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t004",
+      "title": "Sum of the First n Odd Numbers",
+      "branch": "Number Theory",
+      "tier": "starter",
+      "points": 1,
+      "slot_path": "proofs/t004",
+      "declaration_name": "sum_odd_eq_sq",
+      "statement_display": "sum_{k=0}^{n-1} (2k + 1) = n^2",
+      "preamble": "def sumOdd : Nat -> Nat\n  | 0 => 0\n  | n + 1 => sumOdd n + (2 * n + 1)",
+      "statement": "∀ n : Nat, sumOdd n = n * n",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "summary": "Prove that the sum of the first n odd positive integers equals n squared. It pairs directly with the triangular sum seed on the arithmetic row of the wall.",
+      "effort": {
+        "minutes": 5,
+        "model": "light",
+        "why": "One-step induction on n expanding (n + 1)^2."
+      },
+      "needs": [
+        "Entry file proofs/t004/Proof.lean proving sum_odd_eq_sq",
+        "Exact frozen statement: sum_{k=0}^{n-1} (2k + 1) = n^2",
+        "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+        "Allowed axioms only: propext, Quot.sound"
+      ],
+      "preview": "thumbs/slot-t004.svg",
+      "status": "open",
+      "proof": null
+    },
+    {
+      "id": "t005",
+      "title": "Sum of Powers of Two",
+      "branch": "Number Theory",
+      "tier": "starter",
+      "points": 1,
+      "slot_path": "proofs/t005",
+      "declaration_name": "sum_pow2_succ",
+      "statement_display": "sum_{k=0}^{n-1} 2^k + 1 = 2^n",
+      "preamble": "def sumPow2 : Nat -> Nat\n  | 0 => 0\n  | n + 1 => sumPow2 n + 2 ^ n",
+      "statement": "∀ n : Nat, sumPow2 n + 1 = 2 ^ n",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "summary": "Establish the binary geometric series identity 1 + 2 + ... + 2^(n-1) + 1 = 2^n. This identity underpins binary representation and combinatorial counting proofs later on the wall.",
+      "effort": {
+        "minutes": 5,
+        "model": "light",
+        "why": "Direct induction on n using Nat.pow_succ."
+      },
+      "needs": [
+        "Entry file proofs/t005/Proof.lean proving sum_pow2_succ",
+        "Exact frozen statement: sum_{k=0}^{n-1} 2^k + 1 = 2^n",
+        "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+        "Allowed axioms only: propext, Quot.sound"
+      ],
+      "preview": "thumbs/slot-t005.svg",
+      "status": "open",
+      "proof": null
+    },
+    {
+      "id": "t006",
+      "title": "Product of Two Consecutive Naturals Is Even",
+      "branch": "Number Theory",
+      "tier": "starter",
+      "points": 1,
+      "slot_path": "proofs/t006",
+      "declaration_name": "consecutive_prod_even",
+      "statement_display": "2 divides n * (n + 1)",
+      "preamble": "",
+      "statement": "∀ n : Nat, ∃ k : Nat, n * (n + 1) = 2 * k",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "summary": "Prove that for every natural number n, the product n(n + 1) is divisible by 2. This is a foundational parity lemma reused across binomial and divisibility results.",
+      "effort": {
+        "minutes": 5,
+        "model": "light",
+        "why": "Case split on parity of n or simple induction."
+      },
+      "needs": [
+        "Entry file proofs/t006/Proof.lean proving consecutive_prod_even",
+        "Exact frozen statement: 2 divides n * (n + 1)",
+        "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+        "Allowed axioms only: propext, Quot.sound"
+      ],
+      "preview": "thumbs/slot-t006.svg",
+      "status": "open",
+      "proof": null
+    },
+    {
+      "id": "t007",
+      "title": "Product of Three Consecutive Naturals Is Divisible by Six",
+      "branch": "Number Theory",
+      "tier": "starter",
+      "points": 1,
+      "slot_path": "proofs/t007",
+      "declaration_name": "three_consecutive_div_six",
+      "statement_display": "6 divides n * (n + 1) * (n + 2)",
+      "preamble": "",
+      "statement": "∀ n : Nat, ∃ k : Nat, n * (n + 1) * (n + 2) = 6 * k",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "summary": "Show that every product of three consecutive natural numbers is a multiple of 6. It extends consecutive parity to small-modulus divisibility without needing modular arithmetic imports.",
+      "effort": {
+        "minutes": 8,
+        "model": "light",
+        "why": "Induction on n reducing the step to 3 * (n + 1) * (n + 2)."
+      },
+      "needs": [
+        "Entry file proofs/t007/Proof.lean proving three_consecutive_div_six",
+        "Exact frozen statement: 6 divides n * (n + 1) * (n + 2)",
+        "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+        "Allowed axioms only: propext, Quot.sound"
+      ],
+      "preview": "thumbs/slot-t007.svg",
+      "status": "open",
+      "proof": null
+    },
+    {
+      "id": "t008",
+      "title": "Even Square Implies Even Root",
+      "branch": "Number Theory",
+      "tier": "starter",
+      "points": 1,
+      "slot_path": "proofs/t008",
+      "declaration_name": "even_of_even_sq",
+      "statement_display": "2 | n^2 implies 2 | n",
+      "preamble": "",
+      "statement": "∀ n : Nat, (∃ k : Nat, n * n = 2 * k) → ∃ m : Nat, n = 2 * m",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "summary": "Prove that if the square of a natural number is even then the number itself is even. This clean standalone lemma is the engine inside elementary irrationality proofs.",
+      "effort": {
+        "minutes": 8,
+        "model": "light",
+        "why": "Split on n % 2 and rule out the odd remainder case."
+      },
+      "needs": [
+        "Entry file proofs/t008/Proof.lean proving even_of_even_sq",
+        "Exact frozen statement: 2 | n^2 implies 2 | n",
+        "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+        "Allowed axioms only: propext, Quot.sound"
+      ],
+      "preview": "thumbs/slot-t008.svg",
+      "status": "open",
+      "proof": null
+    },
+    {
+      "id": "t009",
+      "title": "Square Modulo Four Never Equals Three",
+      "branch": "Number Theory",
+      "tier": "starter",
+      "points": 1,
+      "slot_path": "proofs/t009",
+      "declaration_name": "sq_mod_four_ne_three",
+      "statement_display": "(n * n) % 4 != 3 for all n : Nat",
+      "preamble": "",
+      "statement": "∀ n : Nat, (n * n) % 4 ≠ 3",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "summary": "Prove that no perfect square leaves remainder 3 upon division by 4. This is the simplest quadratic-residue obstruction in elementary number theory.",
+      "effort": {
+        "minutes": 6,
+        "model": "light",
+        "why": "Write n = 4q + r with r < 4 and check the four residues."
+      },
+      "needs": [
+        "Entry file proofs/t009/Proof.lean proving sq_mod_four_ne_three",
+        "Exact frozen statement: (n * n) % 4 != 3 for all n : Nat",
+        "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+        "Allowed axioms only: propext, Quot.sound"
+      ],
+      "preview": "thumbs/slot-t009.svg",
+      "status": "open",
+      "proof": null
+    },
+    {
+      "id": "t010",
+      "title": "Composition of Injective Functions Is Injective",
+      "branch": "Logic & Sets",
+      "tier": "starter",
+      "points": 1,
+      "slot_path": "proofs/t010",
+      "declaration_name": "comp_injective",
+      "statement_display": "Injective f and Injective g implies Injective (g o f)",
+      "preamble": "def IsInj {α β : Type} (f : α → β) : Prop := ∀ x y, f x = f y → x = y",
+      "statement": "∀ {α β γ : Type} (f : α → β) (g : β → γ), IsInj f → IsInj g → IsInj (fun x => g (f x))",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "summary": "Prove that composing two injective functions yields an injective function. Together with its surjective twin, it builds the core function-algebra block of the wall.",
+      "effort": {
+        "minutes": 5,
+        "model": "light",
+        "why": "Two-line chaining of the injectivity hypotheses."
+      },
+      "needs": [
+        "Entry file proofs/t010/Proof.lean proving comp_injective",
+        "Exact frozen statement: Injective f and Injective g implies Injective (g o f)",
+        "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+        "Allowed axioms only: propext, Quot.sound"
+      ],
+      "preview": "thumbs/slot-t010.svg",
+      "status": "open",
+      "proof": null
+    },
+    {
+      "id": "t011",
+      "title": "Composition of Surjective Functions Is Surjective",
+      "branch": "Logic & Sets",
+      "tier": "starter",
+      "points": 1,
+      "slot_path": "proofs/t011",
+      "declaration_name": "comp_surjective",
+      "statement_display": "Surjective f and Surjective g implies Surjective (g o f)",
+      "preamble": "def IsSurj {α β : Type} (f : α → β) : Prop := ∀ y, ∃ x, f x = y",
+      "statement": "∀ {α β γ : Type} (f : α → β) (g : β → γ), IsSurj f → IsSurj g → IsSurj (fun x => g (f x))",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "summary": "Prove that the composition of two surjective maps is surjective. This theorem sits beside injective composition to anchor undergraduate set-theoretic mappings.",
+      "effort": {
+        "minutes": 5,
+        "model": "light",
+        "why": "Unpack existential witnesses from g and f in sequence."
+      },
+      "needs": [
+        "Entry file proofs/t011/Proof.lean proving comp_surjective",
+        "Exact frozen statement: Surjective f and Surjective g implies Surjective (g o f)",
+        "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+        "Allowed axioms only: propext, Quot.sound"
+      ],
+      "preview": "thumbs/slot-t011.svg",
+      "status": "open",
+      "proof": null
+    },
+    {
+      "id": "t012",
+      "title": "Left-Invertible Function Is Injective",
+      "branch": "Logic & Sets",
+      "tier": "starter",
+      "points": 1,
+      "slot_path": "proofs/t012",
+      "declaration_name": "injective_of_left_inv",
+      "statement_display": "(forall x, g (f x) = x) implies Injective f",
+      "preamble": "def IsInj {α β : Type} (f : α → β) : Prop := ∀ x y, f x = f y → x = y",
+      "statement": "∀ {α β : Type} (f : α → β) (g : β → α), (∀ x, g (f x) = x) → IsInj f",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "summary": "Show that any function admitting a left inverse (retraction) must be injective. A staple of first-semester proofs courses.",
+      "effort": {
+        "minutes": 5,
+        "model": "light",
+        "why": "Apply g to both sides of f x = f y via congrArg."
+      },
+      "needs": [
+        "Entry file proofs/t012/Proof.lean proving injective_of_left_inv",
+        "Exact frozen statement: (forall x, g (f x) = x) implies Injective f",
+        "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+        "Allowed axioms only: propext, Quot.sound"
+      ],
+      "preview": "thumbs/slot-t012.svg",
+      "status": "open",
+      "proof": null
+    },
+    {
+      "id": "t013",
+      "title": "De Morgan Laws for Quantifiers (Universal Negation)",
+      "branch": "Logic & Sets",
+      "tier": "starter",
+      "points": 1,
+      "slot_path": "proofs/t013",
+      "declaration_name": "not_exists_iff_forall_not",
+      "statement_display": "(not exists x, P x) <-> (forall x, not P x)",
+      "preamble": "",
+      "statement": "∀ {α : Type} (P : α → Prop), (¬ ∃ x : α, P x) ↔ ∀ x : α, ¬ P x",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "summary": "Prove constructively that the negation of an existential statement is equivalent to universal negation. It requires no classical axioms.",
+      "effort": {
+        "minutes": 5,
+        "model": "light",
+        "why": "Pure constructive predicate-logic equivalence."
+      },
+      "needs": [
+        "Entry file proofs/t013/Proof.lean proving not_exists_iff_forall_not",
+        "Exact frozen statement: (not exists x, P x) <-> (forall x, not P x)",
+        "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+        "Allowed axioms only: propext, Quot.sound"
+      ],
+      "preview": "thumbs/slot-t013.svg",
+      "status": "open",
+      "proof": null
+    },
+    {
+      "id": "t014",
+      "title": "Peirce's Law in Classical Logic",
+      "branch": "Logic & Sets",
+      "tier": "starter",
+      "points": 1,
+      "slot_path": "proofs/t014",
+      "declaration_name": "peirce_law",
+      "statement_display": "((P -> Q) -> P) -> P",
+      "preamble": "",
+      "statement": "∀ P Q : Prop, ((P → Q) → P) → P",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "summary": "Prove Peirce's law, the classic tautology separating classical propositional logic from intuitionistic logic.",
+      "effort": {
+        "minutes": 5,
+        "model": "light",
+        "why": "Single case split on Classical.em P."
+      },
+      "needs": [
+        "Entry file proofs/t014/Proof.lean proving peirce_law",
+        "Exact frozen statement: ((P -> Q) -> P) -> P",
+        "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+        "Allowed axioms only: propext, Classical.choice, Quot.sound"
+      ],
+      "preview": "thumbs/slot-t014.svg",
+      "status": "open",
+      "proof": null
+    },
+    {
+      "id": "t015",
+      "title": "AM-GM Inequality for Two Natural Numbers",
+      "branch": "Inequalities",
+      "tier": "starter",
+      "points": 1,
+      "slot_path": "proofs/t015",
+      "declaration_name": "am_gm_two_nat",
+      "statement_display": "2 * a * b <= a^2 + b^2",
+      "preamble": "",
+      "statement": "∀ a b : Nat, 2 * (a * b) ≤ a * a + b * b",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "summary": "Prove the two-variable arithmetic-geometric mean inequality over natural numbers: 2ab <= a^2 + b^2. It opens the Inequalities wing of the wall.",
+      "effort": {
+        "minutes": 8,
+        "model": "light",
+        "why": "Split on a <= b vs b <= a and expand (b - a)^2 >= 0."
+      },
+      "needs": [
+        "Entry file proofs/t015/Proof.lean proving am_gm_two_nat",
+        "Exact frozen statement: 2 * a * b <= a^2 + b^2",
+        "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+        "Allowed axioms only: propext, Quot.sound"
+      ],
+      "preview": "thumbs/slot-t015.svg",
+      "status": "open",
+      "proof": null
+    },
+    {
+      "id": "t016",
+      "title": "Strict Exponential Domination n < 2^n",
+      "branch": "Inequalities",
+      "tier": "starter",
+      "points": 1,
+      "slot_path": "proofs/t016",
+      "declaration_name": "lt_two_pow",
+      "statement_display": "n < 2^n for all n : Nat",
+      "preamble": "",
+      "statement": "∀ n : Nat, n < 2 ^ n",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "summary": "Prove that 2^n strictly exceeds n for every natural number n. A short warm-up inequality used across combinatorics and analysis.",
+      "effort": {
+        "minutes": 5,
+        "model": "light",
+        "why": "Induction on n with 1 <= 2^n."
+      },
+      "needs": [
+        "Entry file proofs/t016/Proof.lean proving lt_two_pow",
+        "Exact frozen statement: n < 2^n for all n : Nat",
+        "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+        "Allowed axioms only: propext, Quot.sound"
+      ],
+      "preview": "thumbs/slot-t016.svg",
+      "status": "open",
+      "proof": null
+    },
+    {
+      "id": "t017",
+      "title": "Sum of the First n Fibonacci Numbers",
+      "branch": "Combinatorics",
+      "tier": "starter",
+      "points": 1,
+      "slot_path": "proofs/t017",
+      "declaration_name": "sum_fib_eq",
+      "statement_display": "sum_{k=0}^{n} F_k + 1 = F_{n+2}",
+      "preamble": "def fib : Nat -> Nat\n  | 0 => 0\n  | 1 => 1\n  | n + 2 => fib (n + 1) + fib n\n\ndef sumFib : Nat -> Nat\n  | 0 => fib 0\n  | n + 1 => sumFib n + fib (n + 1)",
+      "statement": "∀ n : Nat, sumFib n + 1 = fib (n + 2)",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "summary": "Prove that summing Fibonacci numbers from F_0 through F_n yields F_(n+2) - 1. This opens the Combinatorics wing of the theorem wall.",
+      "effort": {
+        "minutes": 8,
+        "model": "light",
+        "why": "Direct induction unfolding fib (n + 3)."
+      },
+      "needs": [
+        "Entry file proofs/t017/Proof.lean proving sum_fib_eq",
+        "Exact frozen statement: sum_{k=0}^{n} F_k + 1 = F_{n+2}",
+        "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+        "Allowed axioms only: propext, Quot.sound"
+      ],
+      "preview": "thumbs/slot-t017.svg",
+      "status": "open",
+      "proof": null
+    },
+    {
+      "id": "t018",
+      "title": "Uniqueness of Identity Element in a Monoid",
+      "branch": "Algebra",
+      "tier": "starter",
+      "points": 1,
+      "slot_path": "proofs/t018",
+      "declaration_name": "monoid_id_unique",
+      "statement_display": "Two two-sided identities e1, e2 must be equal",
+      "preamble": "",
+      "statement": "∀ {G : Type} (mul : G → G → G) (e1 e2 : G), (∀ x, mul e1 x = x ∧ mul x e1 = x) → (∀ x, mul e2 x = x ∧ mul x e2 = x) → e1 = e2",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "summary": "Prove that any binary operation has at most one two-sided identity element. It anchors the abstract Algebra wing of the wall.",
+      "effort": {
+        "minutes": 5,
+        "model": "light",
+        "why": "Compute e1 = mul e1 e2 = e2 in two rewrites."
+      },
+      "needs": [
+        "Entry file proofs/t018/Proof.lean proving monoid_id_unique",
+        "Exact frozen statement: Two two-sided identities e1, e2 must be equal",
+        "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+        "Allowed axioms only: propext, Quot.sound"
+      ],
+      "preview": "thumbs/slot-t018.svg",
+      "status": "open",
+      "proof": null
+    },
+    {
+      "id": "t019",
+      "title": "Uniqueness of Inverses in an Associative Structure",
+      "branch": "Algebra",
+      "tier": "starter",
+      "points": 1,
+      "slot_path": "proofs/t019",
+      "declaration_name": "inv_unique",
+      "statement_display": "Left and right inverses of an element coincide",
+      "preamble": "",
+      "statement": "∀ {G : Type} (mul : G → G → G) (e a b c : G), (∀ x y z, mul (mul x y) z = mul x (mul y z)) → (∀ x, mul e x = x ∧ mul x e = x) → mul b a = e → mul a c = e → b = c",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "summary": "Prove that in any monoid, if an element has both a left inverse and a right inverse then the two inverses are identical.",
+      "effort": {
+        "minutes": 6,
+        "model": "light",
+        "why": "Rewrite b = mul b e = mul b (mul a c) = mul (mul b a) c = mul e c = c."
+      },
+      "needs": [
+        "Entry file proofs/t019/Proof.lean proving inv_unique",
+        "Exact frozen statement: Left and right inverses of an element coincide",
+        "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+        "Allowed axioms only: propext, Quot.sound"
+      ],
+      "preview": "thumbs/slot-t019.svg",
+      "status": "open",
+      "proof": null
+    },
+    {
+      "id": "t020",
+      "title": "Sum of Squares Formula",
+      "branch": "Number Theory",
+      "tier": "standard",
+      "points": 2,
+      "slot_path": "proofs/t020",
+      "declaration_name": "sum_sq_formula",
+      "statement_display": "6 * sum_{k=1}^{n} k^2 = n * (n + 1) * (2n + 1)",
+      "preamble": "def sumSq : Nat -> Nat\n  | 0 => 0\n  | n + 1 => sumSq n + (n + 1) * (n + 1)",
+      "statement": "∀ n : Nat, 6 * sumSq n = n * (n + 1) * (2 * n + 1)",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "summary": "Prove the closed formula 6 * sum(k^2) = n(n + 1)(2n + 1) for the first n squares. Requires clean manual arithmetic expansion without Mathlib ring tactics.",
+      "effort": {
+        "minutes": 12,
+        "model": "light",
+        "why": "Induction on n with careful polynomial ring expansion in Nat."
+      },
+      "needs": [
+        "Entry file proofs/t020/Proof.lean proving sum_sq_formula",
+        "Exact frozen statement: 6 * sum_{k=1}^{n} k^2 = n * (n + 1) * (2n + 1)",
+        "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+        "Allowed axioms only: propext, Quot.sound"
+      ],
+      "preview": "thumbs/slot-t020.svg",
+      "status": "open",
+      "proof": null
+    },
+    {
+      "id": "t021",
+      "title": "Nicomachus's Theorem (Sum of Cubes)",
+      "branch": "Number Theory",
+      "tier": "standard",
+      "points": 2,
+      "slot_path": "proofs/t021",
+      "declaration_name": "sum_cubes_eq_sq_sum",
+      "statement_display": "4 * sum_{k=1}^{n} k^3 = (n * (n + 1))^2",
+      "preamble": "def sumCubes : Nat -> Nat\n  | 0 => 0\n  | n + 1 => sumCubes n + (n + 1) * (n + 1) * (n + 1)",
+      "statement": "∀ n : Nat, 4 * sumCubes n = (n * (n + 1)) * (n * (n + 1))",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "summary": "Prove Nicomachus's theorem that the sum of the first n cubes equals the square of the nth triangular number.",
+      "effort": {
+        "minutes": 15,
+        "model": "light",
+        "why": "Induction on n expanding degree-4 polynomials in Nat."
+      },
+      "needs": [
+        "Entry file proofs/t021/Proof.lean proving sum_cubes_eq_sq_sum",
+        "Exact frozen statement: 4 * sum_{k=1}^{n} k^3 = (n * (n + 1))^2",
+        "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+        "Allowed axioms only: propext, Quot.sound"
+      ],
+      "preview": "thumbs/slot-t021.svg",
+      "status": "open",
+      "proof": null
+    },
+    {
+      "id": "t022",
+      "title": "Irrationality of the Square Root of Three",
+      "branch": "Number Theory",
+      "tier": "standard",
+      "points": 3,
+      "slot_path": "proofs/t022",
+      "declaration_name": "sqrt_three_irrational",
+      "statement_display": "a^2 = 3 * b^2 implies b = 0 for naturals a, b",
+      "preamble": "",
+      "statement": "∀ a b : Nat, a * a = 3 * (b * b) → b = 0",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "summary": "Extend the sqrt(2) seed to prove that the square root of 3 is irrational via strong descent and divisibility by 3.",
+      "effort": {
+        "minutes": 20,
+        "model": "standard",
+        "why": "Mod-3 square residue lemma combined with strong descent on b."
+      },
+      "needs": [
+        "Entry file proofs/t022/Proof.lean proving sqrt_three_irrational",
+        "Exact frozen statement: a^2 = 3 * b^2 implies b = 0 for naturals a, b",
+        "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+        "Allowed axioms only: propext, Quot.sound"
+      ],
+      "preview": "thumbs/slot-t022.svg",
+      "status": "open",
+      "proof": null
+    },
+    {
+      "id": "t023",
+      "title": "Euclid's Infinitude of Primes",
+      "branch": "Number Theory",
+      "tier": "standard",
+      "points": 3,
+      "slot_path": "proofs/t023",
+      "declaration_name": "infinitely_many_primes",
+      "statement_display": "For every n there exists a prime p > n",
+      "preamble": "def IsPrime (p : Nat) : Prop := 2 ≤ p ∧ ∀ d : Nat, d ∣ p → d = 1 ∨ d = p",
+      "statement": "∀ n : Nat, ∃ p : Nat, n < p ∧ IsPrime p",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "summary": "Prove Euclid's theorem that there is no largest prime, constructing a prime divisor of n! + 1 greater than any given n.",
+      "effort": {
+        "minutes": 25,
+        "model": "standard",
+        "why": "Smallest divisor >= 2 of n! + 1 is prime and exceeds n."
+      },
+      "needs": [
+        "Entry file proofs/t023/Proof.lean proving infinitely_many_primes",
+        "Exact frozen statement: For every n there exists a prime p > n",
+        "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+        "Allowed axioms only: propext, Quot.sound"
+      ],
+      "preview": "thumbs/slot-t023.svg",
+      "status": "open",
+      "proof": null
+    },
+    {
+      "id": "t024",
+      "title": "Existence of a Prime Factor for Every n >= 2",
+      "branch": "Number Theory",
+      "tier": "standard",
+      "points": 3,
+      "slot_path": "proofs/t024",
+      "declaration_name": "exists_prime_factor",
+      "statement_display": "Every natural n >= 2 has a prime divisor",
+      "preamble": "def IsPrime (p : Nat) : Prop := 2 ≤ p ∧ ∀ d : Nat, d ∣ p → d = 1 ∨ d = p",
+      "statement": "∀ n : Nat, 2 ≤ n → ∃ p : Nat, IsPrime p ∧ p ∣ n",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "summary": "Prove the first half of the Fundamental Theorem of Arithmetic: every integer at least 2 is divisible by some prime.",
+      "effort": {
+        "minutes": 20,
+        "model": "standard",
+        "why": "Strong induction splitting on whether n is prime or composite."
+      },
+      "needs": [
+        "Entry file proofs/t024/Proof.lean proving exists_prime_factor",
+        "Exact frozen statement: Every natural n >= 2 has a prime divisor",
+        "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+        "Allowed axioms only: propext, Quot.sound"
+      ],
+      "preview": "thumbs/slot-t024.svg",
+      "status": "open",
+      "proof": null
+    },
+    {
+      "id": "t025",
+      "title": "Bézout's Identity for Natural GCD",
+      "branch": "Number Theory",
+      "tier": "standard",
+      "points": 3,
+      "slot_path": "proofs/t025",
+      "declaration_name": "bezout_identity",
+      "statement_display": "Exists integers x, y with a*x + b*y = gcd(a, b)",
+      "preamble": "",
+      "statement": "∀ a b : Nat, ∃ x y : Int, (a : Int) * x + (b : Int) * y = (Nat.gcd a b : Int)",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "summary": "Prove Bézout's identity expressing Nat.gcd a b as an integer linear combination of a and b. This is the key bridge to Euclid's lemma and the Chinese Remainder Theorem.",
+      "effort": {
+        "minutes": 25,
+        "model": "standard",
+        "why": "Extended Euclidean recursion mirrored by well-founded induction on b."
+      },
+      "needs": [
+        "Entry file proofs/t025/Proof.lean proving bezout_identity",
+        "Exact frozen statement: Exists integers x, y with a*x + b*y = gcd(a, b)",
+        "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+        "Allowed axioms only: propext, Quot.sound"
+      ],
+      "preview": "thumbs/slot-t025.svg",
+      "status": "open",
+      "proof": null
+    },
+    {
+      "id": "t026",
+      "title": "Euclid's Lemma for Primes",
+      "branch": "Number Theory",
+      "tier": "standard",
+      "points": 3,
+      "slot_path": "proofs/t026",
+      "declaration_name": "euclid_lemma",
+      "statement_display": "Prime p | (a * b) implies p | a or p | b",
+      "preamble": "def IsPrime (p : Nat) : Prop := 2 ≤ p ∧ ∀ d : Nat, d ∣ p → d = 1 ∨ d = p",
+      "statement": "∀ p a b : Nat, IsPrime p → p ∣ (a * b) → p ∣ a ∨ p ∣ b",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "summary": "Prove Euclid's lemma: if a prime divides a product of two natural numbers then it divides at least one factor.",
+      "effort": {
+        "minutes": 30,
+        "model": "standard",
+        "why": "Combine Bézout's identity with gcd(p, a) = 1 when p does not divide a."
+      },
+      "needs": [
+        "Entry file proofs/t026/Proof.lean proving euclid_lemma",
+        "Exact frozen statement: Prime p | (a * b) implies p | a or p | b",
+        "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+        "Allowed axioms only: propext, Quot.sound"
+      ],
+      "preview": "thumbs/slot-t026.svg",
+      "status": "open",
+      "proof": null
+    },
+    {
+      "id": "t027",
+      "title": "Fermat's Two-Square Obstruction Mod 4",
+      "branch": "Number Theory",
+      "tier": "standard",
+      "points": 2,
+      "slot_path": "proofs/t027",
+      "declaration_name": "no_sum_two_sq_mod_four_three",
+      "statement_display": "(a^2 + b^2) % 4 != 3 for all a, b : Nat",
+      "preamble": "",
+      "statement": "∀ a b : Nat, (a * a + b * b) % 4 ≠ 3",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "summary": "Prove that no number congruent to 3 modulo 4 can be written as the sum of two integer squares.",
+      "effort": {
+        "minutes": 12,
+        "model": "light",
+        "why": "Check all 4x4 residue pairs modulo 4."
+      },
+      "needs": [
+        "Entry file proofs/t027/Proof.lean proving no_sum_two_sq_mod_four_three",
+        "Exact frozen statement: (a^2 + b^2) % 4 != 3 for all a, b : Nat",
+        "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+        "Allowed axioms only: propext, Quot.sound"
+      ],
+      "preview": "thumbs/slot-t027.svg",
+      "status": "open",
+      "proof": null
+    },
+    {
+      "id": "t028",
+      "title": "Bernoulli's Inequality over Natural Numbers",
+      "branch": "Inequalities",
+      "tier": "standard",
+      "points": 2,
+      "slot_path": "proofs/t028",
+      "declaration_name": "bernoulli_nat",
+      "statement_display": "1 + n * x <= (1 + x)^n for all n, x : Nat",
+      "preamble": "",
+      "statement": "∀ n x : Nat, 1 + n * x ≤ (1 + x) ^ n",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "summary": "Prove Bernoulli's inequality (1 + x)^n >= 1 + nx for all natural numbers n and x.",
+      "effort": {
+        "minutes": 12,
+        "model": "light",
+        "why": "Induction on n dropping the non-negative n * x^2 term."
+      },
+      "needs": [
+        "Entry file proofs/t028/Proof.lean proving bernoulli_nat",
+        "Exact frozen statement: 1 + n * x <= (1 + x)^n for all n, x : Nat",
+        "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+        "Allowed axioms only: propext, Quot.sound"
+      ],
+      "preview": "thumbs/slot-t028.svg",
+      "status": "open",
+      "proof": null
+    },
+    {
+      "id": "t029",
+      "title": "AM-GM for Four Natural Numbers",
+      "branch": "Inequalities",
+      "tier": "standard",
+      "points": 2,
+      "slot_path": "proofs/t029",
+      "declaration_name": "am_gm_four_nat",
+      "statement_display": "4 * a * b * c * d <= (a^4 + b^4 + c^4 + d^4)",
+      "preamble": "",
+      "statement": "∀ a b c d : Nat, 4 * (a * b * c * d) ≤ a ^ 4 + b ^ 4 + c ^ 4 + d ^ 4",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "summary": "Prove the four-variable power-mean / AM-GM inequality by iterating the two-variable square inequality without fractions.",
+      "effort": {
+        "minutes": 18,
+        "model": "standard",
+        "why": "Apply 2xy <= x^2 + y^2 twice to (a^2, b^2), (c^2, d^2), and (ab, cd)."
+      },
+      "needs": [
+        "Entry file proofs/t029/Proof.lean proving am_gm_four_nat",
+        "Exact frozen statement: 4 * a * b * c * d <= (a^4 + b^4 + c^4 + d^4)",
+        "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+        "Allowed axioms only: propext, Quot.sound"
+      ],
+      "preview": "thumbs/slot-t029.svg",
+      "status": "open",
+      "proof": null
+    },
+    {
+      "id": "t030",
+      "title": "Pigeonhole Principle on Finite Types",
+      "branch": "Combinatorics",
+      "tier": "standard",
+      "points": 3,
+      "slot_path": "proofs/t030",
+      "declaration_name": "pigeonhole_fin",
+      "statement_display": "Any f : Fin (n + 1) -> Fin n has a collision",
+      "preamble": "",
+      "statement": "∀ (n : Nat) (f : Fin (n + 1) → Fin n), ∃ i j : Fin (n + 1), i ≠ j ∧ f i = f j",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "summary": "Prove Dirichlet's pigeonhole principle for functions from Fin (n + 1) to Fin n. A cornerstone of finite combinatorics.",
+      "effort": {
+        "minutes": 30,
+        "model": "standard",
+        "why": "Induction on n compressing Fin (n + 1) into Fin n when the last slot is missed."
+      },
+      "needs": [
+        "Entry file proofs/t030/Proof.lean proving pigeonhole_fin",
+        "Exact frozen statement: Any f : Fin (n + 1) -> Fin n has a collision",
+        "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+        "Allowed axioms only: propext, Quot.sound"
+      ],
+      "preview": "thumbs/slot-t030.svg",
+      "status": "open",
+      "proof": null
+    },
+    {
+      "id": "t031",
+      "title": "Pascal's Triangle Row Sum Equals 2^n",
+      "branch": "Combinatorics",
+      "tier": "standard",
+      "points": 2,
+      "slot_path": "proofs/t031",
+      "declaration_name": "pascal_row_sum",
+      "statement_display": "sum_{k=0}^{n} choose(n, k) = 2^n",
+      "preamble": "def choose : Nat -> Nat -> Nat\n  | _, 0 => 1\n  | 0, _ + 1 => 0\n  | n + 1, k + 1 => choose n k + choose n (k + 1)\n\ndef rowSum (n : Nat) : Nat -> Nat\n  | 0 => choose n 0\n  | k + 1 => rowSum n k + choose n (k + 1)",
+      "statement": "∀ n : Nat, rowSum n n = 2 ^ n",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "summary": "Prove that the binomial coefficients in row n of Pascal's triangle sum to 2^n.",
+      "effort": {
+        "minutes": 18,
+        "model": "standard",
+        "why": "Induction on n splitting rowSum (n + 1) into two copies of rowSum n."
+      },
+      "needs": [
+        "Entry file proofs/t031/Proof.lean proving pascal_row_sum",
+        "Exact frozen statement: sum_{k=0}^{n} choose(n, k) = 2^n",
+        "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+        "Allowed axioms only: propext, Quot.sound"
+      ],
+      "preview": "thumbs/slot-t031.svg",
+      "status": "open",
+      "proof": null
+    },
+    {
+      "id": "t032",
+      "title": "Cassini's Identity for Fibonacci Numbers",
+      "branch": "Combinatorics",
+      "tier": "standard",
+      "points": 3,
+      "slot_path": "proofs/t032",
+      "declaration_name": "cassini_identity",
+      "statement_display": "F_{n+1}^2 - F_{n+2} * F_n = (-1)^n over Int",
+      "preamble": "def fibZ : Nat -> Int\n  | 0 => 0\n  | 1 => 1\n  | n + 2 => fibZ (n + 1) + fibZ n",
+      "statement": "∀ n : Nat, fibZ (n + 1) * fibZ (n + 1) - fibZ (n + 2) * fibZ n = (-1 : Int) ^ n",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "summary": "Prove Cassini's classic determinant identity for consecutive Fibonacci numbers over the integers.",
+      "effort": {
+        "minutes": 18,
+        "model": "standard",
+        "why": "Induction on n rewriting the 2x2 determinant recurrence."
+      },
+      "needs": [
+        "Entry file proofs/t032/Proof.lean proving cassini_identity",
+        "Exact frozen statement: F_{n+1}^2 - F_{n+2} * F_n = (-1)^n over Int",
+        "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+        "Allowed axioms only: propext, Quot.sound"
+      ],
+      "preview": "thumbs/slot-t032.svg",
+      "status": "open",
+      "proof": null
+    },
+    {
+      "id": "t033",
+      "title": "Fibonacci Addition Formula",
+      "branch": "Combinatorics",
+      "tier": "standard",
+      "points": 2,
+      "slot_path": "proofs/t033",
+      "declaration_name": "fib_add_formula",
+      "statement_display": "F_{m + n + 1} = F_{m+1} * F_{n+1} + F_m * F_n",
+      "preamble": "def fib : Nat -> Nat\n  | 0 => 0\n  | 1 => 1\n  | n + 2 => fib (n + 1) + fib n",
+      "statement": "∀ m n : Nat, fib (m + n + 1) = fib (m + 1) * fib (n + 1) + fib m * fib n",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "summary": "Prove the Fibonacci addition law expressing F_(m+n+1) in terms of F_m, F_(m+1), F_n, and F_(n+1).",
+      "effort": {
+        "minutes": 18,
+        "model": "standard",
+        "why": "Induction on n tracking adjacent Fibonacci indices."
+      },
+      "needs": [
+        "Entry file proofs/t033/Proof.lean proving fib_add_formula",
+        "Exact frozen statement: F_{m + n + 1} = F_{m+1} * F_{n+1} + F_m * F_n",
+        "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+        "Allowed axioms only: propext, Quot.sound"
+      ],
+      "preview": "thumbs/slot-t033.svg",
+      "status": "open",
+      "proof": null
+    },
+    {
+      "id": "t034",
+      "title": "Group Cancellation Laws",
+      "branch": "Algebra",
+      "tier": "standard",
+      "points": 2,
+      "slot_path": "proofs/t034",
+      "declaration_name": "group_left_cancel",
+      "statement_display": "In any group, a * b = a * c implies b = c",
+      "preamble": "",
+      "statement": "∀ {G : Type} (mul : G → G → G) (e : G) (inv : G → G), (∀ x y z, mul (mul x y) z = mul x (mul y z)) → (∀ x, mul e x = x) → (∀ x, mul (inv x) x = e) → ∀ a b c, mul a b = mul a c → b = c",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "summary": "Prove left cancellation in an arbitrary group directly from the three axioms of associativity, left identity, and left inverse.",
+      "effort": {
+        "minutes": 10,
+        "model": "light",
+        "why": "Multiply on the left by inv a and simplify with associativity."
+      },
+      "needs": [
+        "Entry file proofs/t034/Proof.lean proving group_left_cancel",
+        "Exact frozen statement: In any group, a * b = a * c implies b = c",
+        "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+        "Allowed axioms only: propext, Quot.sound"
+      ],
+      "preview": "thumbs/slot-t034.svg",
+      "status": "open",
+      "proof": null
+    },
+    {
+      "id": "t035",
+      "title": "Every Group of Exponent Two Is Abelian",
+      "branch": "Algebra",
+      "tier": "standard",
+      "points": 3,
+      "slot_path": "proofs/t035",
+      "declaration_name": "exponent_two_abelian",
+      "statement_display": "(forall x, x * x = e) implies forall a b, a * b = b * a",
+      "preamble": "",
+      "statement": "∀ {G : Type} (mul : G → G → G) (e : G), (∀ x y z, mul (mul x y) z = mul x (mul y z)) → (∀ x, mul e x = x ∧ mul x e = x) → (∀ x, mul x x = e) → ∀ a b, mul a b = mul b a",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "summary": "Prove the beloved undergraduate algebra gem that any group in which every element squares to the identity must be commutative.",
+      "effort": {
+        "minutes": 15,
+        "model": "standard",
+        "why": "Use (ab)(ab) = e and multiply on the left by a and on the right by b."
+      },
+      "needs": [
+        "Entry file proofs/t035/Proof.lean proving exponent_two_abelian",
+        "Exact frozen statement: (forall x, x * x = e) implies forall a b, a * b = b * a",
+        "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+        "Allowed axioms only: propext, Quot.sound"
+      ],
+      "preview": "thumbs/slot-t035.svg",
+      "status": "open",
+      "proof": null
+    },
+    {
+      "id": "t036",
+      "title": "Fermat's Little Theorem",
+      "branch": "Number Theory",
+      "tier": "showcase",
+      "points": 6,
+      "slot_path": "proofs/t036",
+      "declaration_name": "fermat_little_theorem",
+      "statement_display": "For prime p and any a : Nat, a^p === a (mod p)",
+      "preamble": "def IsPrime (p : Nat) : Prop := 2 ≤ p ∧ ∀ d : Nat, d ∣ p → d = 1 ∨ d = p",
+      "statement": "∀ p a : Nat, IsPrime p → a ^ p % p = a % p",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "summary": "Prove Fermat's Little Theorem in full generality for every prime p and natural number a. A centerpiece showcase theorem on the Number Theory wall.",
+      "effort": {
+        "minutes": 45,
+        "model": "heavy",
+        "why": "Prove p | choose(p, k) for 0 < k < p and induct on a via the binomial expansion."
+      },
+      "needs": [
+        "Entry file proofs/t036/Proof.lean proving fermat_little_theorem",
+        "Exact frozen statement: For prime p and any a : Nat, a^p === a (mod p)",
+        "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+        "Allowed axioms only: propext, Quot.sound"
+      ],
+      "preview": "thumbs/slot-t036.svg",
+      "status": "open",
+      "proof": null
+    },
+    {
+      "id": "t037",
+      "title": "Chinese Remainder Theorem (Two Coprime Moduli)",
+      "branch": "Number Theory",
+      "tier": "showcase",
+      "points": 6,
+      "slot_path": "proofs/t037",
+      "declaration_name": "chinese_remainder_two",
+      "statement_display": "Coprime m, n imply a simultaneous solution x mod m and mod n",
+      "preamble": "",
+      "statement": "∀ m n a b : Nat, 0 < m → 0 < n → Nat.gcd m n = 1 → ∃ x : Nat, x % m = a % m ∧ x % n = b % n",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "summary": "Prove the two-modulus Chinese Remainder Theorem constructively using Bézout coefficients and exact Nat remainder arithmetic.",
+      "effort": {
+        "minutes": 45,
+        "model": "heavy",
+        "why": "Combine Bézout's identity with non-negative integer reduction mod (m * n)."
+      },
+      "needs": [
+        "Entry file proofs/t037/Proof.lean proving chinese_remainder_two",
+        "Exact frozen statement: Coprime m, n imply a simultaneous solution x mod m and mod n",
+        "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+        "Allowed axioms only: propext, Quot.sound"
+      ],
+      "preview": "thumbs/slot-t037.svg",
+      "status": "open",
+      "proof": null
+    },
+    {
+      "id": "t038",
+      "title": "Wilson's Theorem (Forward Direction)",
+      "branch": "Number Theory",
+      "tier": "showcase",
+      "points": 7,
+      "slot_path": "proofs/t038",
+      "declaration_name": "wilson_theorem",
+      "statement_display": "For prime p, (p - 1)! % p = p - 1",
+      "preamble": "def IsPrime (p : Nat) : Prop := 2 ≤ p ∧ ∀ d : Nat, d ∣ p → d = 1 ∨ d = p\n\ndef fact : Nat -> Nat\n  | 0 => 1\n  | n + 1 => (n + 1) * fact n",
+      "statement": "∀ p : Nat, IsPrime p → fact (p - 1) % p = p - 1",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "summary": "Prove Wilson's theorem: for every prime p, (p - 1)! is congruent to -1 modulo p. Requires pairing modular inverses and proving only 1 and p - 1 are self-inverse.",
+      "effort": {
+        "minutes": 60,
+        "model": "heavy",
+        "why": "Pair every residue 2..p-2 with its distinct modular inverse modulo p."
+      },
+      "needs": [
+        "Entry file proofs/t038/Proof.lean proving wilson_theorem",
+        "Exact frozen statement: For prime p, (p - 1)! % p = p - 1",
+        "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+        "Allowed axioms only: propext, Classical.choice, Quot.sound"
+      ],
+      "preview": "thumbs/slot-t038.svg",
+      "status": "open",
+      "proof": null
+    },
+    {
+      "id": "t039",
+      "title": "Binomial Theorem over Natural Numbers",
+      "branch": "Combinatorics",
+      "tier": "showcase",
+      "points": 5,
+      "slot_path": "proofs/t039",
+      "declaration_name": "binomial_theorem_nat",
+      "statement_display": "(a + b)^n = sum_{k=0}^{n} choose(n, k) * a^k * b^(n-k)",
+      "preamble": "def choose : Nat -> Nat -> Nat\n  | _, 0 => 1\n  | 0, _ + 1 => 0\n  | n + 1, k + 1 => choose n k + choose n (k + 1)\n\ndef binomSum (a b n : Nat) : Nat -> Nat\n  | 0 => choose n 0 * a ^ 0 * b ^ n\n  | k + 1 => binomSum a b n k + choose n (k + 1) * a ^ (k + 1) * b ^ (n - (k + 1))",
+      "statement": "∀ a b n : Nat, (a + b) ^ n = binomSum a b n n",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "summary": "Prove the Binomial Theorem for natural numbers cleanly from the recursive definition of choose and finite sums.",
+      "effort": {
+        "minutes": 40,
+        "model": "heavy",
+        "why": "Induct on n and align shifted finite sums using Pascal's recurrence."
+      },
+      "needs": [
+        "Entry file proofs/t039/Proof.lean proving binomial_theorem_nat",
+        "Exact frozen statement: (a + b)^n = sum_{k=0}^{n} choose(n, k) * a^k * b^(n-k)",
+        "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+        "Allowed axioms only: propext, Quot.sound"
+      ],
+      "preview": "thumbs/slot-t039.svg",
+      "status": "open",
+      "proof": null
+    },
+    {
+      "id": "t040",
+      "title": "Cauchy-Schwarz Inequality over Integer Lists",
+      "branch": "Inequalities",
+      "tier": "showcase",
+      "points": 5,
+      "slot_path": "proofs/t040",
+      "declaration_name": "cauchy_schwarz_int",
+      "statement_display": "(sum x_i y_i)^2 <= (sum x_i^2) * (sum y_i^2)",
+      "preamble": "def dotZ : List Int -> List Int -> Int\n  | x :: xs, y :: ys => x * y + dotZ xs ys\n  | _, _ => 0\n\ndef normSqZ : List Int -> Int\n  | [] => 0\n  | x :: xs => x * x + normSqZ xs",
+      "statement": "∀ xs ys : List Int, xs.length = ys.length → dotZ xs ys * dotZ xs ys ≤ normSqZ xs * normSqZ ys",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "summary": "Prove the finite-dimensional Cauchy-Schwarz inequality over arbitrary-length integer lists. A flagship result of the Inequalities wing.",
+      "effort": {
+        "minutes": 35,
+        "model": "heavy",
+        "why": "Prove Lagrange's identity or induct on paired lists using non-negativity of cross squares."
+      },
+      "needs": [
+        "Entry file proofs/t040/Proof.lean proving cauchy_schwarz_int",
+        "Exact frozen statement: (sum x_i y_i)^2 <= (sum x_i^2) * (sum y_i^2)",
+        "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+        "Allowed axioms only: propext, Quot.sound"
+      ],
+      "preview": "thumbs/slot-t040.svg",
+      "status": "open",
+      "proof": null
+    },
+    {
+      "id": "t041",
+      "title": "Cantor-Schröder-Bernstein Theorem",
+      "branch": "Logic & Sets",
+      "tier": "showcase",
+      "points": 7,
+      "slot_path": "proofs/t041",
+      "declaration_name": "schroeder_bernstein",
+      "statement_display": "Injections A -> B and B -> A yield a bijection A <-> B",
+      "preamble": "def IsInj {α β : Type} (f : α → β) : Prop := ∀ x y, f x = f y → x = y\ndef IsSurj {α β : Type} (f : α → β) : Prop := ∀ y, ∃ x, f x = y\ndef IsBij {α β : Type} (f : α → β) : Prop := IsInj f ∧ IsSurj f",
+      "statement": "∀ {α β : Type} (f : α → β) (g : β → α), IsInj f → IsInj g → ∃ h : α → β, IsBij h",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "summary": "Prove the Cantor-Schröder-Bernstein theorem: mutual injections between two types imply the existence of a bijection. Uses classical choice and Knaster-Tarski fixed points.",
+      "effort": {
+        "minutes": 60,
+        "model": "heavy",
+        "why": "Build the Knaster-Tarski fixed point set S = (A \\ g(B)) U g(f(S)) and glue f on S with g^(-1) outside S."
+      },
+      "needs": [
+        "Entry file proofs/t041/Proof.lean proving schroeder_bernstein",
+        "Exact frozen statement: Injections A -> B and B -> A yield a bijection A <-> B",
+        "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+        "Allowed axioms only: propext, Classical.choice, Quot.sound"
+      ],
+      "preview": "thumbs/slot-t041.svg",
+      "status": "open",
+      "proof": null
+    },
+    {
+      "id": "t042",
+      "title": "Ramsey's Theorem R(3, 3) <= 6",
+      "branch": "Combinatorics",
+      "tier": "showcase",
+      "points": 6,
+      "slot_path": "proofs/t042",
+      "declaration_name": "ramsey_three_three",
+      "statement_display": "Every 2-coloring of edges on Fin 6 has a monochromatic triangle",
+      "preamble": "def MonoTri (c : Fin 6 → Fin 6 → Bool) (col : Bool) : Prop :=\n  ∃ x y z : Fin 6, x ≠ y ∧ y ≠ z ∧ x ≠ z ∧ c x y = col ∧ c y z = col ∧ c x z = col",
+      "statement": "∀ c : Fin 6 → Fin 6 → Bool, (∀ x y, c x y = c y x) → MonoTri c true ∨ MonoTri c false",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "summary": "Prove the classic party theorem R(3, 3) <= 6: any symmetric two-coloring of the complete graph on 6 vertices contains a monochromatic triangle.",
+      "effort": {
+        "minutes": 35,
+        "model": "heavy",
+        "why": "Apply pigeonhole to the five neighbors of vertex 0, then inspect edges among the 3 same-color neighbors."
+      },
+      "needs": [
+        "Entry file proofs/t042/Proof.lean proving ramsey_three_three",
+        "Exact frozen statement: Every 2-coloring of edges on Fin 6 has a monochromatic triangle",
+        "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+        "Allowed axioms only: propext, Quot.sound"
+      ],
+      "preview": "thumbs/slot-t042.svg",
+      "status": "open",
+      "proof": null
+    },
+    {
+      "id": "t043",
+      "title": "Cayley's Representation Theorem for Groups",
+      "branch": "Algebra",
+      "tier": "showcase",
+      "points": 8,
+      "slot_path": "proofs/t043",
+      "declaration_name": "cayley_theorem",
+      "statement_display": "Every group embeds injectively into permutations of its carrier",
+      "preamble": "def IsBij {α : Type} (f : α → α) : Prop := (∀ x y, f x = f y → x = y) ∧ (∀ y, ∃ x, f x = y)",
+      "statement": "∀ {G : Type} (mul : G → G → G) (e : G) (inv : G → G), (∀ x y z, mul (mul x y) z = mul x (mul y z)) → (∀ x, mul e x = x ∧ mul x e = x) → (∀ x, mul (inv x) x = e ∧ mul x (inv x) = e) → ∃ φ : G → (G → G), (∀ a, IsBij (φ a)) ∧ (∀ a b x, φ (mul a b) x = φ a (φ b x)) ∧ (∀ a b, φ a = φ b → a = b)",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "summary": "Prove Cayley's theorem: every abstract group is isomorphic to a subgroup of permutations of its underlying set via left multiplication.",
+      "effort": {
+        "minutes": 45,
+        "model": "heavy",
+        "why": "Map each g to left translation (mul g) and prove bijectivity, homomorphism, and injectivity."
+      },
+      "needs": [
+        "Entry file proofs/t043/Proof.lean proving cayley_theorem",
+        "Exact frozen statement: Every group embeds injectively into permutations of its carrier",
+        "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+        "Allowed axioms only: propext, Quot.sound"
+      ],
+      "preview": "thumbs/slot-t043.svg",
+      "status": "open",
+      "proof": null
+    }
+  ]
+}

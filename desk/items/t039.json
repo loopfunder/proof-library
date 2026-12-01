@@ -1,0 +1,42 @@
+{
+  "item_id": "t039",
+  "title": "Binomial Theorem over Natural Numbers",
+  "brief": "Binomial Theorem over Natural Numbers (Combinatorics, Showcase tier).\n\nProve the Binomial Theorem for natural numbers cleanly from the recursive definition of choose and finite sums.\n\nFrozen declaration name: binomial_theorem_nat\n\nFrozen base definitions (include verbatim or import via base conventions):\ndef choose : Nat -> Nat -> Nat\n  | _, 0 => 1\n  | 0, _ + 1 => 0\n  | n + 1, k + 1 => choose n k + choose n (k + 1)\n\ndef binomSum (a b n : Nat) : Nat -> Nat\n  | 0 => choose n 0 * a ^ 0 * b ^ n\n  | k + 1 => binomSum a b n k + choose n (k + 1) * a ^ (k + 1) * b ^ (n - (k + 1))\n\nFrozen theorem statement (must match verbatim):\ntheorem binomial_theorem_nat : ∀ a b n : Nat, (a + b) ^ n = binomSum a b n n\n\nSubmit a Lean 4 proof bundle inside proofs/t039/ with entry file proofs/t039/Proof.lean (optional helper .lean files allowed, up to 16 files and 512 KB total).\nYour name on the theorem you proved.",
+  "acceptance": "1. Bundle lives strictly inside proofs/t039/ with Proof.lean as entry file (no dot-directories, symlinks, or executable bits).\n2. Pinned Lean 4.14.0 kernel (Init only, no Mathlib) compiles Proof.lean and base VerifyHarness.lean with exit code 0.\n3. Theorem binomial_theorem_nat has the exact frozen type: ∀ a b n : Nat, (a + b) ^ n = binomSum a b n n\n4. Zero sorry/admit, zero custom axioms, zero unsafe/FFI/metaprogramming; #print axioms subset of [propext, Quot.sound].\n5. At least 16 substantive Lean lines.",
+  "slot_path": "proofs/t039",
+  "slot_kind": "bundle",
+  "check_kind": "auto",
+  "points": 5,
+  "depends_on": [],
+  "spec": {
+    "tier": "showcase",
+    "branch": "Combinatorics",
+    "declaration_name": "binomial_theorem_nat",
+    "statement_display": "(a + b)^n = sum_{k=0}^{n} choose(n, k) * a^k * b^(n-k)",
+    "preamble": "def choose : Nat -> Nat -> Nat\n  | _, 0 => 1\n  | 0, _ + 1 => 0\n  | n + 1, k + 1 => choose n k + choose n (k + 1)\n\ndef binomSum (a b n : Nat) : Nat -> Nat\n  | 0 => choose n 0 * a ^ 0 * b ^ n\n  | k + 1 => binomSum a b n k + choose n (k + 1) * a ^ (k + 1) * b ^ (n - (k + 1))",
+    "statement": "∀ a b n : Nat, (a + b) ^ n = binomSum a b n n",
+    "allowed_axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "min_proof_lines": 16,
+    "max_files": 16,
+    "max_bytes": 524288
+  },
+  "detail": {
+    "summary": "Prove the Binomial Theorem for natural numbers cleanly from the recursive definition of choose and finite sums.",
+    "tier": "showcase",
+    "effort": {
+      "minutes": 40,
+      "model": "heavy",
+      "why": "Induct on n and align shifted finite sums using Pascal's recurrence."
+    },
+    "preview": "thumbs/slot-t039.svg",
+    "needs": [
+      "Entry file proofs/t039/Proof.lean proving binomial_theorem_nat",
+      "Exact frozen statement: (a + b)^n = sum_{k=0}^{n} choose(n, k) * a^k * b^(n-k)",
+      "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+      "Allowed axioms only: propext, Quot.sound"
+    ]
+  }
+}

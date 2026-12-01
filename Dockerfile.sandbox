@@ -1,0 +1,29 @@
+# Reproducible Rung 1 sandbox image for proof-library: pinned Lean 4.14.0 (Init only) + Node 22.
+# Built and published by .github/workflows/sandbox-image.yml to ghcr.io/loopfunder/proof-library-sandbox; pin the immutable @sha256 digest
+# inside desk/project.json before switching this project on in production.
+FROM debian:bookworm-slim@sha256:56ff6d36d4eb3db13a741b342ec466f121480b5edbed42e4b000505eb54643f5
+
+ARG LEAN_VERSION=v4.14.0
+ARG NODE_MAJOR=22
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates curl xz-utils zstd \
+  && rm -rf /var/lib/apt/lists/*
+
+# Install Node 22 binary distribution (no npm needed at runtime)
+RUN ARCH="$(dpkg --print-architecture)" \
+  && case "$ARCH" in amd64) NARCH=x64 ;; arm64) NARCH=arm64 ;; *) exit 1 ;; esac \
+  && curl -fsSL "https://nodejs.org/dist/v22.12.0/node-v22.12.0-linux-${NARCH}.tar.xz" \
+    | tar -xJ --strip-components=1 -C /usr/local
+
+# Install pinned Lean 4.14.0 release (core Init library only; no Mathlib, no network needed at check time)
+RUN ARCH="$(dpkg --print-architecture)" \
+  && case "$ARCH" in amd64) LARCH=linux ;; arm64) LARCH=linux_aarch64 ;; *) exit 1 ;; esac \
+  && mkdir -p /opt/lean \
+  && curl -fsSL "https://github.com/leanprover/lean4/releases/download/${LEAN_VERSION}/lean-4.14.0-${LARCH}.tar.zst" \
+    | tar --zstd -x --strip-components=1 -C /opt/lean
+
+ENV PATH="/opt/lean/bin:/usr/local/bin:/usr/bin:/bin"
+USER 65532:65532
+WORKDIR /tmp
+# No ENTRYPOINT: desk/project.json sandbox.command names the program to run (node ...).

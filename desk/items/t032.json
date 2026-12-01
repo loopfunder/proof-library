@@ -1,0 +1,42 @@
+{
+  "item_id": "t032",
+  "title": "Cassini's Identity for Fibonacci Numbers",
+  "brief": "Cassini's Identity for Fibonacci Numbers (Combinatorics, Standard tier).\n\nProve Cassini's classic determinant identity for consecutive Fibonacci numbers over the integers.\n\nFrozen declaration name: cassini_identity\n\nFrozen base definitions (include verbatim or import via base conventions):\ndef fibZ : Nat -> Int\n  | 0 => 0\n  | 1 => 1\n  | n + 2 => fibZ (n + 1) + fibZ n\n\nFrozen theorem statement (must match verbatim):\ntheorem cassini_identity : ∀ n : Nat, fibZ (n + 1) * fibZ (n + 1) - fibZ (n + 2) * fibZ n = (-1 : Int) ^ n\n\nSubmit a Lean 4 proof bundle inside proofs/t032/ with entry file proofs/t032/Proof.lean (optional helper .lean files allowed, up to 16 files and 512 KB total).\nYour name on the theorem you proved.",
+  "acceptance": "1. Bundle lives strictly inside proofs/t032/ with Proof.lean as entry file (no dot-directories, symlinks, or executable bits).\n2. Pinned Lean 4.14.0 kernel (Init only, no Mathlib) compiles Proof.lean and base VerifyHarness.lean with exit code 0.\n3. Theorem cassini_identity has the exact frozen type: ∀ n : Nat, fibZ (n + 1) * fibZ (n + 1) - fibZ (n + 2) * fibZ n = (-1 : Int) ^ n\n4. Zero sorry/admit, zero custom axioms, zero unsafe/FFI/metaprogramming; #print axioms subset of [propext, Quot.sound].\n5. At least 8 substantive Lean lines.",
+  "slot_path": "proofs/t032",
+  "slot_kind": "bundle",
+  "check_kind": "auto",
+  "points": 3,
+  "depends_on": [],
+  "spec": {
+    "tier": "standard",
+    "branch": "Combinatorics",
+    "declaration_name": "cassini_identity",
+    "statement_display": "F_{n+1}^2 - F_{n+2} * F_n = (-1)^n over Int",
+    "preamble": "def fibZ : Nat -> Int\n  | 0 => 0\n  | 1 => 1\n  | n + 2 => fibZ (n + 1) + fibZ n",
+    "statement": "∀ n : Nat, fibZ (n + 1) * fibZ (n + 1) - fibZ (n + 2) * fibZ n = (-1 : Int) ^ n",
+    "allowed_axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "min_proof_lines": 8,
+    "max_files": 16,
+    "max_bytes": 524288
+  },
+  "detail": {
+    "summary": "Prove Cassini's classic determinant identity for consecutive Fibonacci numbers over the integers.",
+    "tier": "standard",
+    "effort": {
+      "minutes": 18,
+      "model": "standard",
+      "why": "Induction on n rewriting the 2x2 determinant recurrence."
+    },
+    "preview": "thumbs/slot-t032.svg",
+    "needs": [
+      "Entry file proofs/t032/Proof.lean proving cassini_identity",
+      "Exact frozen statement: F_{n+1}^2 - F_{n+2} * F_n = (-1)^n over Int",
+      "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+      "Allowed axioms only: propext, Quot.sound"
+    ]
+  }
+}

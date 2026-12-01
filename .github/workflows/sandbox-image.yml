@@ -1,0 +1,114 @@
+# Builds the proof sandbox image, publishes it to this repository's container package, and
+# checks the three seed proofs inside the image by digest with the same limits as desk-check.
+# Run by hand only. The resulting digest is pinned in desk/project.json by a reviewed commit.
+name: sandbox-image
+
+on:
+  workflow_dispatch:
+    inputs:
+      image:
+        description: 'Pinned image to test without rebuilding (name@sha256:...); empty to build'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sandbox-image
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: ${{ inputs.image == '' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      image: ${{ steps.push.outputs.image }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Build and push by digest
+        id: push
+        env:
+          TOKEN: ${{ github.token }}
+          ACTOR: ${{ github.actor }}
+          SOURCE: ${{ github.server_url }}/${{ github.repository }}
+        run: |
+          set -euo pipefail
+          name=ghcr.io/loopfunder/proof-library-sandbox
+          docker build --pull --platform linux/amd64 \
+            --label "org.opencontainers.image.source=$SOURCE" \
+            -f Dockerfile.sandbox -t "$name:v4.14.0" .
+          printf '%s' "$TOKEN" | docker login ghcr.io -u "$ACTOR" --password-stdin
+          docker push "$name:v4.14.0"
+          docker logout ghcr.io
+          ref="$(docker inspect --format '{{range .RepoDigests}}{{println .}}{{end}}' "$name:v4.14.0" | grep "^$name@sha256:" | head -1)"
+          [[ "$ref" =~ ^ghcr\.io/loopfunder/proof-library-sandbox@sha256:[0-9a-f]{64}$ ]]
+          image="$name:v4.14.0@${ref#*@}"
+          echo "image=$image" >> "$GITHUB_OUTPUT"
+          echo "Pushed $image" | tee -a "$GITHUB_STEP_SUMMARY"
+
+  seeds:
+    needs: build
+    if: ${{ always() && (needs.build.result == 'success' || inputs.image != '') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Pull the image by digest
+        env:
+          TOKEN: ${{ github.token }}
+          ACTOR: ${{ github.actor }}
+          IMAGE: ${{ inputs.image != '' && inputs.image || needs.build.outputs.image }}
+        run: |
+          set -euo pipefail
+          [[ "$IMAGE" =~ ^ghcr\.io/loopfunder/proof-library-sandbox(:[A-Za-z0-9._-]+)?@sha256:[0-9a-f]{64}$ ]]
+          printf '%s' "$TOKEN" | docker login ghcr.io -u "$ACTOR" --password-stdin
+          docker pull --quiet "$IMAGE"
+          docker logout ghcr.io
+          echo "IMAGE=$IMAGE" >> "$GITHUB_ENV"
+
+      - name: Verify each seed inside the sandbox with the project limits
+        run: |
+          set -euo pipefail
+          fail=0
+          for dir in proofs/t*/; do
+            id="$(basename "$dir")"
+            work="$RUNNER_TEMP/seed-$id"
+            mkdir -p "$work/input" "$work/out"
+            cp -R "$dir". "$work/input/"
+            chmod -R a-w "$work/input"
+            chmod 777 "$work/out"
+            start=$(date +%s)
+            set +e
+            timeout --signal=KILL 200s docker run --rm --init --network=none --read-only --cap-drop=ALL \
+              --security-opt=no-new-privileges:true --user=65532:65532 --pids-limit=64 --cpus=2 \
+              --memory=2048m --memory-swap=2048m --tmpfs=/tmp:rw,noexec,nosuid,size=256m \
+              --mount "type=bind,source=$work/input,target=/work/input,readonly" \
+              --mount "type=bind,source=$GITHUB_WORKSPACE,target=/work/base,readonly" \
+              --mount "type=bind,source=$work/out,target=/work/out" \
+              -e DESK_SANDBOX=1 -e "DESK_ITEM_ID=$id" -e DESK_BUNDLE_SHA256= -e DESK_STAGE=lean-proof \
+              -e HOME=/tmp -e TMPDIR=/tmp \
+              "$IMAGE" node /work/base/tools/desk-check/sandbox-entry.mjs > "$work/log.txt" 2>&1
+            code=$?
+            set -e
+            echo "== $id exit $code in $(( $(date +%s) - start ))s" | tee -a "$GITHUB_STEP_SUMMARY"
+            head -c 2000 "$work/log.txt" || true
+            cat "$work/out/sandbox-verdict.json" | tee -a "$GITHUB_STEP_SUMMARY" || true
+            if [ "$code" != 0 ] || ! node -e 'const v=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));process.exit(v.accepted===true&&v.stats&&v.stats.kernel_verified===true?0:1)' "$work/out/sandbox-verdict.json"; then
+              fail=1
+            fi
+          done
+          exit $fail

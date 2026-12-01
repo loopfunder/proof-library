@@ -1,0 +1,42 @@
+{
+  "item_id": "t036",
+  "title": "Fermat's Little Theorem",
+  "brief": "Fermat's Little Theorem (Number Theory, Showcase tier).\n\nProve Fermat's Little Theorem in full generality for every prime p and natural number a. A centerpiece showcase theorem on the Number Theory wall.\n\nFrozen declaration name: fermat_little_theorem\n\nFrozen base definitions (include verbatim or import via base conventions):\ndef IsPrime (p : Nat) : Prop := 2 ≤ p ∧ ∀ d : Nat, d ∣ p → d = 1 ∨ d = p\n\nFrozen theorem statement (must match verbatim):\ntheorem fermat_little_theorem : ∀ p a : Nat, IsPrime p → a ^ p % p = a % p\n\nSubmit a Lean 4 proof bundle inside proofs/t036/ with entry file proofs/t036/Proof.lean (optional helper .lean files allowed, up to 16 files and 512 KB total).\nYour name on the theorem you proved.",
+  "acceptance": "1. Bundle lives strictly inside proofs/t036/ with Proof.lean as entry file (no dot-directories, symlinks, or executable bits).\n2. Pinned Lean 4.14.0 kernel (Init only, no Mathlib) compiles Proof.lean and base VerifyHarness.lean with exit code 0.\n3. Theorem fermat_little_theorem has the exact frozen type: ∀ p a : Nat, IsPrime p → a ^ p % p = a % p\n4. Zero sorry/admit, zero custom axioms, zero unsafe/FFI/metaprogramming; #print axioms subset of [propext, Quot.sound].\n5. At least 20 substantive Lean lines.",
+  "slot_path": "proofs/t036",
+  "slot_kind": "bundle",
+  "check_kind": "auto",
+  "points": 6,
+  "depends_on": [],
+  "spec": {
+    "tier": "showcase",
+    "branch": "Number Theory",
+    "declaration_name": "fermat_little_theorem",
+    "statement_display": "For prime p and any a : Nat, a^p === a (mod p)",
+    "preamble": "def IsPrime (p : Nat) : Prop := 2 ≤ p ∧ ∀ d : Nat, d ∣ p → d = 1 ∨ d = p",
+    "statement": "∀ p a : Nat, IsPrime p → a ^ p % p = a % p",
+    "allowed_axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "min_proof_lines": 20,
+    "max_files": 16,
+    "max_bytes": 524288
+  },
+  "detail": {
+    "summary": "Prove Fermat's Little Theorem in full generality for every prime p and natural number a. A centerpiece showcase theorem on the Number Theory wall.",
+    "tier": "showcase",
+    "effort": {
+      "minutes": 45,
+      "model": "heavy",
+      "why": "Prove p | choose(p, k) for 0 < k < p and induct on a via the binomial expansion."
+    },
+    "preview": "thumbs/slot-t036.svg",
+    "needs": [
+      "Entry file proofs/t036/Proof.lean proving fermat_little_theorem",
+      "Exact frozen statement: For prime p and any a : Nat, a^p === a (mod p)",
+      "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+      "Allowed axioms only: propext, Quot.sound"
+    ]
+  }
+}

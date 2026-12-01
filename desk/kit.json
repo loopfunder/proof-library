@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "catalog": "proofs",
+  "index": "proofs/index.json",
+  "checker": "lean-proof.mjs",
+  "stage": "lean-proof",
+  "registry": "build-proofs-index.mjs",
+  "slotKind": "bundle",
+  "probeFile": "Proof.lean",
+  "seedIds": [
+    "t001",
+    "t002",
+    "t003"
+  ],
+  "specs": true,
+  "pages": [
+    "index.html",
+    "src",
+    "proofs",
+    "LICENSE",
+    "LICENSE-PROOFS",
+    "NOTICE"
+  ]
+}

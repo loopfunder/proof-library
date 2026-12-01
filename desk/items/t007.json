@@ -1,0 +1,42 @@
+{
+  "item_id": "t007",
+  "title": "Product of Three Consecutive Naturals Is Divisible by Six",
+  "brief": "Product of Three Consecutive Naturals Is Divisible by Six (Number Theory, Starter tier).\n\nShow that every product of three consecutive natural numbers is a multiple of 6. It extends consecutive parity to small-modulus divisibility without needing modular arithmetic imports.\n\nFrozen declaration name: three_consecutive_div_six\n\nFrozen theorem statement (must match verbatim):\ntheorem three_consecutive_div_six : ∀ n : Nat, ∃ k : Nat, n * (n + 1) * (n + 2) = 6 * k\n\nSubmit a Lean 4 proof bundle inside proofs/t007/ with entry file proofs/t007/Proof.lean (optional helper .lean files allowed, up to 16 files and 512 KB total).\nYour name on the theorem you proved.",
+  "acceptance": "1. Bundle lives strictly inside proofs/t007/ with Proof.lean as entry file (no dot-directories, symlinks, or executable bits).\n2. Pinned Lean 4.14.0 kernel (Init only, no Mathlib) compiles Proof.lean and base VerifyHarness.lean with exit code 0.\n3. Theorem three_consecutive_div_six has the exact frozen type: ∀ n : Nat, ∃ k : Nat, n * (n + 1) * (n + 2) = 6 * k\n4. Zero sorry/admit, zero custom axioms, zero unsafe/FFI/metaprogramming; #print axioms subset of [propext, Quot.sound].\n5. At least 5 substantive Lean lines.",
+  "slot_path": "proofs/t007",
+  "slot_kind": "bundle",
+  "check_kind": "auto",
+  "points": 1,
+  "depends_on": [],
+  "spec": {
+    "tier": "starter",
+    "branch": "Number Theory",
+    "declaration_name": "three_consecutive_div_six",
+    "statement_display": "6 divides n * (n + 1) * (n + 2)",
+    "preamble": "",
+    "statement": "∀ n : Nat, ∃ k : Nat, n * (n + 1) * (n + 2) = 6 * k",
+    "allowed_axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "min_proof_lines": 5,
+    "max_files": 16,
+    "max_bytes": 524288
+  },
+  "detail": {
+    "summary": "Show that every product of three consecutive natural numbers is a multiple of 6. It extends consecutive parity to small-modulus divisibility without needing modular arithmetic imports.",
+    "tier": "starter",
+    "effort": {
+      "minutes": 8,
+      "model": "light",
+      "why": "Induction on n reducing the step to 3 * (n + 1) * (n + 2)."
+    },
+    "preview": "thumbs/slot-t007.svg",
+    "needs": [
+      "Entry file proofs/t007/Proof.lean proving three_consecutive_div_six",
+      "Exact frozen statement: 6 divides n * (n + 1) * (n + 2)",
+      "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+      "Allowed axioms only: propext, Quot.sound"
+    ]
+  }
+}

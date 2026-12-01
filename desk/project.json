@@ -1,0 +1,54 @@
+{
+  "slug": "proof-library",
+  "check_name": "desk-check",
+  "desk_bot_id": 363262555,
+  "capability_rung": 1,
+  "licence": "Apache-2.0 (code), CC-BY-4.0 (proofs)",
+  "slots": [
+    {
+      "pattern": "^proofs/(?<item>t(?:00[1-9]|0[1-3][0-9]|04[0-3]))/(?<rel>.+)$",
+      "item_id": "{item}",
+      "kind": "bundle",
+      "max_bytes": 524288,
+      "max_files": 16,
+      "description": "One Lean 4 proof bundle under proofs/t001/ through proofs/t043/ containing Proof.lean and optional helper .lean files. Format: docs/FORMAT.md."
+    }
+  ],
+  "sandbox": {
+    "image": "ghcr.io/loopfunder/lean4-sandbox:v4.14.0@sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stage": "lean-proof",
+    "timeout_seconds": 180,
+    "memory_mb": 2048,
+    "cpus": 2,
+    "pids_limit": 64,
+    "max_output_bytes": 65536,
+    "max_verdict_bytes": 16384,
+    "tmpfs_mb": 256,
+    "command": [
+      "node",
+      "/work/base/tools/desk-check/sandbox-entry.mjs"
+    ]
+  },
+  "protected": [
+    "tools/**",
+    ".github/**",
+    "desk/**",
+    "tests/**",
+    "test/**",
+    "docs/**",
+    "src/**",
+    "thumbs/**",
+    "index.html",
+    "proofs/index.json",
+    "package.json",
+    "lean-toolchain",
+    "Dockerfile.sandbox",
+    "README.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "LICENSE",
+    "LICENSE-PROOFS",
+    "NOTICE",
+    ".gitignore"
+  ]
+}

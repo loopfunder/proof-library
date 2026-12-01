@@ -1,0 +1,42 @@
+{
+  "item_id": "t030",
+  "title": "Pigeonhole Principle on Finite Types",
+  "brief": "Pigeonhole Principle on Finite Types (Combinatorics, Standard tier).\n\nProve Dirichlet's pigeonhole principle for functions from Fin (n + 1) to Fin n. A cornerstone of finite combinatorics.\n\nFrozen declaration name: pigeonhole_fin\n\nFrozen theorem statement (must match verbatim):\ntheorem pigeonhole_fin : ∀ (n : Nat) (f : Fin (n + 1) → Fin n), ∃ i j : Fin (n + 1), i ≠ j ∧ f i = f j\n\nSubmit a Lean 4 proof bundle inside proofs/t030/ with entry file proofs/t030/Proof.lean (optional helper .lean files allowed, up to 16 files and 512 KB total).\nYour name on the theorem you proved.",
+  "acceptance": "1. Bundle lives strictly inside proofs/t030/ with Proof.lean as entry file (no dot-directories, symlinks, or executable bits).\n2. Pinned Lean 4.14.0 kernel (Init only, no Mathlib) compiles Proof.lean and base VerifyHarness.lean with exit code 0.\n3. Theorem pigeonhole_fin has the exact frozen type: ∀ (n : Nat) (f : Fin (n + 1) → Fin n), ∃ i j : Fin (n + 1), i ≠ j ∧ f i = f j\n4. Zero sorry/admit, zero custom axioms, zero unsafe/FFI/metaprogramming; #print axioms subset of [propext, Quot.sound].\n5. At least 14 substantive Lean lines.",
+  "slot_path": "proofs/t030",
+  "slot_kind": "bundle",
+  "check_kind": "auto",
+  "points": 3,
+  "depends_on": [],
+  "spec": {
+    "tier": "standard",
+    "branch": "Combinatorics",
+    "declaration_name": "pigeonhole_fin",
+    "statement_display": "Any f : Fin (n + 1) -> Fin n has a collision",
+    "preamble": "",
+    "statement": "∀ (n : Nat) (f : Fin (n + 1) → Fin n), ∃ i j : Fin (n + 1), i ≠ j ∧ f i = f j",
+    "allowed_axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "min_proof_lines": 14,
+    "max_files": 16,
+    "max_bytes": 524288
+  },
+  "detail": {
+    "summary": "Prove Dirichlet's pigeonhole principle for functions from Fin (n + 1) to Fin n. A cornerstone of finite combinatorics.",
+    "tier": "standard",
+    "effort": {
+      "minutes": 30,
+      "model": "standard",
+      "why": "Induction on n compressing Fin (n + 1) into Fin n when the last slot is missed."
+    },
+    "preview": "thumbs/slot-t030.svg",
+    "needs": [
+      "Entry file proofs/t030/Proof.lean proving pigeonhole_fin",
+      "Exact frozen statement: Any f : Fin (n + 1) -> Fin n has a collision",
+      "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+      "Allowed axioms only: propext, Quot.sound"
+    ]
+  }
+}

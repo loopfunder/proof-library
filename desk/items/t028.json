@@ -1,0 +1,42 @@
+{
+  "item_id": "t028",
+  "title": "Bernoulli's Inequality over Natural Numbers",
+  "brief": "Bernoulli's Inequality over Natural Numbers (Inequalities, Standard tier).\n\nProve Bernoulli's inequality (1 + x)^n >= 1 + nx for all natural numbers n and x.\n\nFrozen declaration name: bernoulli_nat\n\nFrozen theorem statement (must match verbatim):\ntheorem bernoulli_nat : ∀ n x : Nat, 1 + n * x ≤ (1 + x) ^ n\n\nSubmit a Lean 4 proof bundle inside proofs/t028/ with entry file proofs/t028/Proof.lean (optional helper .lean files allowed, up to 16 files and 512 KB total).\nYour name on the theorem you proved.",
+  "acceptance": "1. Bundle lives strictly inside proofs/t028/ with Proof.lean as entry file (no dot-directories, symlinks, or executable bits).\n2. Pinned Lean 4.14.0 kernel (Init only, no Mathlib) compiles Proof.lean and base VerifyHarness.lean with exit code 0.\n3. Theorem bernoulli_nat has the exact frozen type: ∀ n x : Nat, 1 + n * x ≤ (1 + x) ^ n\n4. Zero sorry/admit, zero custom axioms, zero unsafe/FFI/metaprogramming; #print axioms subset of [propext, Quot.sound].\n5. At least 6 substantive Lean lines.",
+  "slot_path": "proofs/t028",
+  "slot_kind": "bundle",
+  "check_kind": "auto",
+  "points": 2,
+  "depends_on": [],
+  "spec": {
+    "tier": "standard",
+    "branch": "Inequalities",
+    "declaration_name": "bernoulli_nat",
+    "statement_display": "1 + n * x <= (1 + x)^n for all n, x : Nat",
+    "preamble": "",
+    "statement": "∀ n x : Nat, 1 + n * x ≤ (1 + x) ^ n",
+    "allowed_axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "min_proof_lines": 6,
+    "max_files": 16,
+    "max_bytes": 524288
+  },
+  "detail": {
+    "summary": "Prove Bernoulli's inequality (1 + x)^n >= 1 + nx for all natural numbers n and x.",
+    "tier": "standard",
+    "effort": {
+      "minutes": 12,
+      "model": "light",
+      "why": "Induction on n dropping the non-negative n * x^2 term."
+    },
+    "preview": "thumbs/slot-t028.svg",
+    "needs": [
+      "Entry file proofs/t028/Proof.lean proving bernoulli_nat",
+      "Exact frozen statement: 1 + n * x <= (1 + x)^n for all n, x : Nat",
+      "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+      "Allowed axioms only: propext, Quot.sound"
+    ]
+  }
+}

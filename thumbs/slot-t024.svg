@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 124" width="160" height="124" role="img" aria-label="t024 Existence of a Prime Factor for Every n &gt;= 2">
+  <rect x="1" y="1" width="158" height="122" rx="8" fill="#131720" stroke="#d99b26" stroke-width="1" stroke-opacity="0.45"/>
+  <rect x="1" y="1" width="158" height="4" rx="2" fill="#d99b26" opacity="0.35"/>
+  <text x="12" y="21" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" fill="#f4c762">t024</text>
+  <circle cx="136" cy="18" r="2.6" fill="#d99b26" stroke="#d99b26" stroke-width="1"/><circle cx="144" cy="18" r="2.6" fill="#d99b26" stroke="#d99b26" stroke-width="1"/><circle cx="152" cy="18" r="2.6" fill="none" stroke="#d99b26" stroke-width="1"/>
+  <text x="12" y="38" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="#f3f5f8">Existence of a Prime</text>
+  <text x="12" y="51" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="#d7dde8">Factor for Every n &gt;=</text>
+  <text x="12" y="66" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.5" fill="#9fb0c7">Every natural n &gt;= 2 has a pr...</text>
+  <rect x="14" y="76" width="132" height="28" rx="4" fill="none" stroke="#d99b26" stroke-width="1" stroke-dasharray="4 3" opacity="0.55"/>
+       <text x="80" y="94" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" fill="#f4c762" opacity="0.75">OPEN THEOREM SLOT</text>
+  <text x="12" y="116" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.5" font-weight="600" fill="#8c99ad">STANDARD · 3 PTS</text>
+</svg>

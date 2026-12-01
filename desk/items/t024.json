@@ -1,0 +1,42 @@
+{
+  "item_id": "t024",
+  "title": "Existence of a Prime Factor for Every n >= 2",
+  "brief": "Existence of a Prime Factor for Every n >= 2 (Number Theory, Standard tier).\n\nProve the first half of the Fundamental Theorem of Arithmetic: every integer at least 2 is divisible by some prime.\n\nFrozen declaration name: exists_prime_factor\n\nFrozen base definitions (include verbatim or import via base conventions):\ndef IsPrime (p : Nat) : Prop := 2 ≤ p ∧ ∀ d : Nat, d ∣ p → d = 1 ∨ d = p\n\nFrozen theorem statement (must match verbatim):\ntheorem exists_prime_factor : ∀ n : Nat, 2 ≤ n → ∃ p : Nat, IsPrime p ∧ p ∣ n\n\nSubmit a Lean 4 proof bundle inside proofs/t024/ with entry file proofs/t024/Proof.lean (optional helper .lean files allowed, up to 16 files and 512 KB total).\nYour name on the theorem you proved.",
+  "acceptance": "1. Bundle lives strictly inside proofs/t024/ with Proof.lean as entry file (no dot-directories, symlinks, or executable bits).\n2. Pinned Lean 4.14.0 kernel (Init only, no Mathlib) compiles Proof.lean and base VerifyHarness.lean with exit code 0.\n3. Theorem exists_prime_factor has the exact frozen type: ∀ n : Nat, 2 ≤ n → ∃ p : Nat, IsPrime p ∧ p ∣ n\n4. Zero sorry/admit, zero custom axioms, zero unsafe/FFI/metaprogramming; #print axioms subset of [propext, Quot.sound].\n5. At least 10 substantive Lean lines.",
+  "slot_path": "proofs/t024",
+  "slot_kind": "bundle",
+  "check_kind": "auto",
+  "points": 3,
+  "depends_on": [],
+  "spec": {
+    "tier": "standard",
+    "branch": "Number Theory",
+    "declaration_name": "exists_prime_factor",
+    "statement_display": "Every natural n >= 2 has a prime divisor",
+    "preamble": "def IsPrime (p : Nat) : Prop := 2 ≤ p ∧ ∀ d : Nat, d ∣ p → d = 1 ∨ d = p",
+    "statement": "∀ n : Nat, 2 ≤ n → ∃ p : Nat, IsPrime p ∧ p ∣ n",
+    "allowed_axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "min_proof_lines": 10,
+    "max_files": 16,
+    "max_bytes": 524288
+  },
+  "detail": {
+    "summary": "Prove the first half of the Fundamental Theorem of Arithmetic: every integer at least 2 is divisible by some prime.",
+    "tier": "standard",
+    "effort": {
+      "minutes": 20,
+      "model": "standard",
+      "why": "Strong induction splitting on whether n is prime or composite."
+    },
+    "preview": "thumbs/slot-t024.svg",
+    "needs": [
+      "Entry file proofs/t024/Proof.lean proving exists_prime_factor",
+      "Exact frozen statement: Every natural n >= 2 has a prime divisor",
+      "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+      "Allowed axioms only: propext, Quot.sound"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "item_id": "t016",
+  "title": "Strict Exponential Domination n < 2^n",
+  "brief": "Strict Exponential Domination n < 2^n (Inequalities, Starter tier).\n\nProve that 2^n strictly exceeds n for every natural number n. A short warm-up inequality used across combinatorics and analysis.\n\nFrozen declaration name: lt_two_pow\n\nFrozen theorem statement (must match verbatim):\ntheorem lt_two_pow : ∀ n : Nat, n < 2 ^ n\n\nSubmit a Lean 4 proof bundle inside proofs/t016/ with entry file proofs/t016/Proof.lean (optional helper .lean files allowed, up to 16 files and 512 KB total).\nYour name on the theorem you proved.",
+  "acceptance": "1. Bundle lives strictly inside proofs/t016/ with Proof.lean as entry file (no dot-directories, symlinks, or executable bits).\n2. Pinned Lean 4.14.0 kernel (Init only, no Mathlib) compiles Proof.lean and base VerifyHarness.lean with exit code 0.\n3. Theorem lt_two_pow has the exact frozen type: ∀ n : Nat, n < 2 ^ n\n4. Zero sorry/admit, zero custom axioms, zero unsafe/FFI/metaprogramming; #print axioms subset of [propext, Quot.sound].\n5. At least 4 substantive Lean lines.",
+  "slot_path": "proofs/t016",
+  "slot_kind": "bundle",
+  "check_kind": "auto",
+  "points": 1,
+  "depends_on": [],
+  "spec": {
+    "tier": "starter",
+    "branch": "Inequalities",
+    "declaration_name": "lt_two_pow",
+    "statement_display": "n < 2^n for all n : Nat",
+    "preamble": "",
+    "statement": "∀ n : Nat, n < 2 ^ n",
+    "allowed_axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "min_proof_lines": 4,
+    "max_files": 16,
+    "max_bytes": 524288
+  },
+  "detail": {
+    "summary": "Prove that 2^n strictly exceeds n for every natural number n. A short warm-up inequality used across combinatorics and analysis.",
+    "tier": "starter",
+    "effort": {
+      "minutes": 5,
+      "model": "light",
+      "why": "Induction on n with 1 <= 2^n."
+    },
+    "preview": "thumbs/slot-t016.svg",
+    "needs": [
+      "Entry file proofs/t016/Proof.lean proving lt_two_pow",
+      "Exact frozen statement: n < 2^n for all n : Nat",
+      "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+      "Allowed axioms only: propext, Quot.sound"
+    ]
+  }
+}

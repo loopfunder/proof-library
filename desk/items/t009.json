@@ -1,0 +1,42 @@
+{
+  "item_id": "t009",
+  "title": "Square Modulo Four Never Equals Three",
+  "brief": "Square Modulo Four Never Equals Three (Number Theory, Starter tier).\n\nProve that no perfect square leaves remainder 3 upon division by 4. This is the simplest quadratic-residue obstruction in elementary number theory.\n\nFrozen declaration name: sq_mod_four_ne_three\n\nFrozen theorem statement (must match verbatim):\ntheorem sq_mod_four_ne_three : ∀ n : Nat, (n * n) % 4 ≠ 3\n\nSubmit a Lean 4 proof bundle inside proofs/t009/ with entry file proofs/t009/Proof.lean (optional helper .lean files allowed, up to 16 files and 512 KB total).\nYour name on the theorem you proved.",
+  "acceptance": "1. Bundle lives strictly inside proofs/t009/ with Proof.lean as entry file (no dot-directories, symlinks, or executable bits).\n2. Pinned Lean 4.14.0 kernel (Init only, no Mathlib) compiles Proof.lean and base VerifyHarness.lean with exit code 0.\n3. Theorem sq_mod_four_ne_three has the exact frozen type: ∀ n : Nat, (n * n) % 4 ≠ 3\n4. Zero sorry/admit, zero custom axioms, zero unsafe/FFI/metaprogramming; #print axioms subset of [propext, Quot.sound].\n5. At least 4 substantive Lean lines.",
+  "slot_path": "proofs/t009",
+  "slot_kind": "bundle",
+  "check_kind": "auto",
+  "points": 1,
+  "depends_on": [],
+  "spec": {
+    "tier": "starter",
+    "branch": "Number Theory",
+    "declaration_name": "sq_mod_four_ne_three",
+    "statement_display": "(n * n) % 4 != 3 for all n : Nat",
+    "preamble": "",
+    "statement": "∀ n : Nat, (n * n) % 4 ≠ 3",
+    "allowed_axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "min_proof_lines": 4,
+    "max_files": 16,
+    "max_bytes": 524288
+  },
+  "detail": {
+    "summary": "Prove that no perfect square leaves remainder 3 upon division by 4. This is the simplest quadratic-residue obstruction in elementary number theory.",
+    "tier": "starter",
+    "effort": {
+      "minutes": 6,
+      "model": "light",
+      "why": "Write n = 4q + r with r < 4 and check the four residues."
+    },
+    "preview": "thumbs/slot-t009.svg",
+    "needs": [
+      "Entry file proofs/t009/Proof.lean proving sq_mod_four_ne_three",
+      "Exact frozen statement: (n * n) % 4 != 3 for all n : Nat",
+      "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+      "Allowed axioms only: propext, Quot.sound"
+    ]
+  }
+}

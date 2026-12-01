@@ -1,0 +1,42 @@
+{
+  "item_id": "t040",
+  "title": "Cauchy-Schwarz Inequality over Integer Lists",
+  "brief": "Cauchy-Schwarz Inequality over Integer Lists (Inequalities, Showcase tier).\n\nProve the finite-dimensional Cauchy-Schwarz inequality over arbitrary-length integer lists. A flagship result of the Inequalities wing.\n\nFrozen declaration name: cauchy_schwarz_int\n\nFrozen base definitions (include verbatim or import via base conventions):\ndef dotZ : List Int -> List Int -> Int\n  | x :: xs, y :: ys => x * y + dotZ xs ys\n  | _, _ => 0\n\ndef normSqZ : List Int -> Int\n  | [] => 0\n  | x :: xs => x * x + normSqZ xs\n\nFrozen theorem statement (must match verbatim):\ntheorem cauchy_schwarz_int : ∀ xs ys : List Int, xs.length = ys.length → dotZ xs ys * dotZ xs ys ≤ normSqZ xs * normSqZ ys\n\nSubmit a Lean 4 proof bundle inside proofs/t040/ with entry file proofs/t040/Proof.lean (optional helper .lean files allowed, up to 16 files and 512 KB total).\nYour name on the theorem you proved.",
+  "acceptance": "1. Bundle lives strictly inside proofs/t040/ with Proof.lean as entry file (no dot-directories, symlinks, or executable bits).\n2. Pinned Lean 4.14.0 kernel (Init only, no Mathlib) compiles Proof.lean and base VerifyHarness.lean with exit code 0.\n3. Theorem cauchy_schwarz_int has the exact frozen type: ∀ xs ys : List Int, xs.length = ys.length → dotZ xs ys * dotZ xs ys ≤ normSqZ xs * normSqZ ys\n4. Zero sorry/admit, zero custom axioms, zero unsafe/FFI/metaprogramming; #print axioms subset of [propext, Quot.sound].\n5. At least 16 substantive Lean lines.",
+  "slot_path": "proofs/t040",
+  "slot_kind": "bundle",
+  "check_kind": "auto",
+  "points": 5,
+  "depends_on": [],
+  "spec": {
+    "tier": "showcase",
+    "branch": "Inequalities",
+    "declaration_name": "cauchy_schwarz_int",
+    "statement_display": "(sum x_i y_i)^2 <= (sum x_i^2) * (sum y_i^2)",
+    "preamble": "def dotZ : List Int -> List Int -> Int\n  | x :: xs, y :: ys => x * y + dotZ xs ys\n  | _, _ => 0\n\ndef normSqZ : List Int -> Int\n  | [] => 0\n  | x :: xs => x * x + normSqZ xs",
+    "statement": "∀ xs ys : List Int, xs.length = ys.length → dotZ xs ys * dotZ xs ys ≤ normSqZ xs * normSqZ ys",
+    "allowed_axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "min_proof_lines": 16,
+    "max_files": 16,
+    "max_bytes": 524288
+  },
+  "detail": {
+    "summary": "Prove the finite-dimensional Cauchy-Schwarz inequality over arbitrary-length integer lists. A flagship result of the Inequalities wing.",
+    "tier": "showcase",
+    "effort": {
+      "minutes": 35,
+      "model": "heavy",
+      "why": "Prove Lagrange's identity or induct on paired lists using non-negativity of cross squares."
+    },
+    "preview": "thumbs/slot-t040.svg",
+    "needs": [
+      "Entry file proofs/t040/Proof.lean proving cauchy_schwarz_int",
+      "Exact frozen statement: (sum x_i y_i)^2 <= (sum x_i^2) * (sum y_i^2)",
+      "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+      "Allowed axioms only: propext, Quot.sound"
+    ]
+  }
+}

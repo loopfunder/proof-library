@@ -1,0 +1,42 @@
+{
+  "item_id": "t020",
+  "title": "Sum of Squares Formula",
+  "brief": "Sum of Squares Formula (Number Theory, Standard tier).\n\nProve the closed formula 6 * sum(k^2) = n(n + 1)(2n + 1) for the first n squares. Requires clean manual arithmetic expansion without Mathlib ring tactics.\n\nFrozen declaration name: sum_sq_formula\n\nFrozen base definitions (include verbatim or import via base conventions):\ndef sumSq : Nat -> Nat\n  | 0 => 0\n  | n + 1 => sumSq n + (n + 1) * (n + 1)\n\nFrozen theorem statement (must match verbatim):\ntheorem sum_sq_formula : ∀ n : Nat, 6 * sumSq n = n * (n + 1) * (2 * n + 1)\n\nSubmit a Lean 4 proof bundle inside proofs/t020/ with entry file proofs/t020/Proof.lean (optional helper .lean files allowed, up to 16 files and 512 KB total).\nYour name on the theorem you proved.",
+  "acceptance": "1. Bundle lives strictly inside proofs/t020/ with Proof.lean as entry file (no dot-directories, symlinks, or executable bits).\n2. Pinned Lean 4.14.0 kernel (Init only, no Mathlib) compiles Proof.lean and base VerifyHarness.lean with exit code 0.\n3. Theorem sum_sq_formula has the exact frozen type: ∀ n : Nat, 6 * sumSq n = n * (n + 1) * (2 * n + 1)\n4. Zero sorry/admit, zero custom axioms, zero unsafe/FFI/metaprogramming; #print axioms subset of [propext, Quot.sound].\n5. At least 6 substantive Lean lines.",
+  "slot_path": "proofs/t020",
+  "slot_kind": "bundle",
+  "check_kind": "auto",
+  "points": 2,
+  "depends_on": [],
+  "spec": {
+    "tier": "standard",
+    "branch": "Number Theory",
+    "declaration_name": "sum_sq_formula",
+    "statement_display": "6 * sum_{k=1}^{n} k^2 = n * (n + 1) * (2n + 1)",
+    "preamble": "def sumSq : Nat -> Nat\n  | 0 => 0\n  | n + 1 => sumSq n + (n + 1) * (n + 1)",
+    "statement": "∀ n : Nat, 6 * sumSq n = n * (n + 1) * (2 * n + 1)",
+    "allowed_axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "min_proof_lines": 6,
+    "max_files": 16,
+    "max_bytes": 524288
+  },
+  "detail": {
+    "summary": "Prove the closed formula 6 * sum(k^2) = n(n + 1)(2n + 1) for the first n squares. Requires clean manual arithmetic expansion without Mathlib ring tactics.",
+    "tier": "standard",
+    "effort": {
+      "minutes": 12,
+      "model": "light",
+      "why": "Induction on n with careful polynomial ring expansion in Nat."
+    },
+    "preview": "thumbs/slot-t020.svg",
+    "needs": [
+      "Entry file proofs/t020/Proof.lean proving sum_sq_formula",
+      "Exact frozen statement: 6 * sum_{k=1}^{n} k^2 = n * (n + 1) * (2n + 1)",
+      "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+      "Allowed axioms only: propext, Quot.sound"
+    ]
+  }
+}

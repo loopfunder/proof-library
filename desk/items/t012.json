@@ -1,0 +1,42 @@
+{
+  "item_id": "t012",
+  "title": "Left-Invertible Function Is Injective",
+  "brief": "Left-Invertible Function Is Injective (Logic & Sets, Starter tier).\n\nShow that any function admitting a left inverse (retraction) must be injective. A staple of first-semester proofs courses.\n\nFrozen declaration name: injective_of_left_inv\n\nFrozen base definitions (include verbatim or import via base conventions):\ndef IsInj {α β : Type} (f : α → β) : Prop := ∀ x y, f x = f y → x = y\n\nFrozen theorem statement (must match verbatim):\ntheorem injective_of_left_inv : ∀ {α β : Type} (f : α → β) (g : β → α), (∀ x, g (f x) = x) → IsInj f\n\nSubmit a Lean 4 proof bundle inside proofs/t012/ with entry file proofs/t012/Proof.lean (optional helper .lean files allowed, up to 16 files and 512 KB total).\nYour name on the theorem you proved.",
+  "acceptance": "1. Bundle lives strictly inside proofs/t012/ with Proof.lean as entry file (no dot-directories, symlinks, or executable bits).\n2. Pinned Lean 4.14.0 kernel (Init only, no Mathlib) compiles Proof.lean and base VerifyHarness.lean with exit code 0.\n3. Theorem injective_of_left_inv has the exact frozen type: ∀ {α β : Type} (f : α → β) (g : β → α), (∀ x, g (f x) = x) → IsInj f\n4. Zero sorry/admit, zero custom axioms, zero unsafe/FFI/metaprogramming; #print axioms subset of [propext, Quot.sound].\n5. At least 4 substantive Lean lines.",
+  "slot_path": "proofs/t012",
+  "slot_kind": "bundle",
+  "check_kind": "auto",
+  "points": 1,
+  "depends_on": [],
+  "spec": {
+    "tier": "starter",
+    "branch": "Logic & Sets",
+    "declaration_name": "injective_of_left_inv",
+    "statement_display": "(forall x, g (f x) = x) implies Injective f",
+    "preamble": "def IsInj {α β : Type} (f : α → β) : Prop := ∀ x y, f x = f y → x = y",
+    "statement": "∀ {α β : Type} (f : α → β) (g : β → α), (∀ x, g (f x) = x) → IsInj f",
+    "allowed_axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "min_proof_lines": 4,
+    "max_files": 16,
+    "max_bytes": 524288
+  },
+  "detail": {
+    "summary": "Show that any function admitting a left inverse (retraction) must be injective. A staple of first-semester proofs courses.",
+    "tier": "starter",
+    "effort": {
+      "minutes": 5,
+      "model": "light",
+      "why": "Apply g to both sides of f x = f y via congrArg."
+    },
+    "preview": "thumbs/slot-t012.svg",
+    "needs": [
+      "Entry file proofs/t012/Proof.lean proving injective_of_left_inv",
+      "Exact frozen statement: (forall x, g (f x) = x) implies Injective f",
+      "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+      "Allowed axioms only: propext, Quot.sound"
+    ]
+  }
+}

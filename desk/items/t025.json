@@ -1,0 +1,42 @@
+{
+  "item_id": "t025",
+  "title": "Bézout's Identity for Natural GCD",
+  "brief": "Bézout's Identity for Natural GCD (Number Theory, Standard tier).\n\nProve Bézout's identity expressing Nat.gcd a b as an integer linear combination of a and b. This is the key bridge to Euclid's lemma and the Chinese Remainder Theorem.\n\nFrozen declaration name: bezout_identity\n\nFrozen theorem statement (must match verbatim):\ntheorem bezout_identity : ∀ a b : Nat, ∃ x y : Int, (a : Int) * x + (b : Int) * y = (Nat.gcd a b : Int)\n\nSubmit a Lean 4 proof bundle inside proofs/t025/ with entry file proofs/t025/Proof.lean (optional helper .lean files allowed, up to 16 files and 512 KB total).\nYour name on the theorem you proved.",
+  "acceptance": "1. Bundle lives strictly inside proofs/t025/ with Proof.lean as entry file (no dot-directories, symlinks, or executable bits).\n2. Pinned Lean 4.14.0 kernel (Init only, no Mathlib) compiles Proof.lean and base VerifyHarness.lean with exit code 0.\n3. Theorem bezout_identity has the exact frozen type: ∀ a b : Nat, ∃ x y : Int, (a : Int) * x + (b : Int) * y = (Nat.gcd a b : Int)\n4. Zero sorry/admit, zero custom axioms, zero unsafe/FFI/metaprogramming; #print axioms subset of [propext, Quot.sound].\n5. At least 12 substantive Lean lines.",
+  "slot_path": "proofs/t025",
+  "slot_kind": "bundle",
+  "check_kind": "auto",
+  "points": 3,
+  "depends_on": [],
+  "spec": {
+    "tier": "standard",
+    "branch": "Number Theory",
+    "declaration_name": "bezout_identity",
+    "statement_display": "Exists integers x, y with a*x + b*y = gcd(a, b)",
+    "preamble": "",
+    "statement": "∀ a b : Nat, ∃ x y : Int, (a : Int) * x + (b : Int) * y = (Nat.gcd a b : Int)",
+    "allowed_axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "min_proof_lines": 12,
+    "max_files": 16,
+    "max_bytes": 524288
+  },
+  "detail": {
+    "summary": "Prove Bézout's identity expressing Nat.gcd a b as an integer linear combination of a and b. This is the key bridge to Euclid's lemma and the Chinese Remainder Theorem.",
+    "tier": "standard",
+    "effort": {
+      "minutes": 25,
+      "model": "standard",
+      "why": "Extended Euclidean recursion mirrored by well-founded induction on b."
+    },
+    "preview": "thumbs/slot-t025.svg",
+    "needs": [
+      "Entry file proofs/t025/Proof.lean proving bezout_identity",
+      "Exact frozen statement: Exists integers x, y with a*x + b*y = gcd(a, b)",
+      "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+      "Allowed axioms only: propext, Quot.sound"
+    ]
+  }
+}

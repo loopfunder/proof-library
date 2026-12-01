@@ -1,0 +1,42 @@
+{
+  "item_id": "t042",
+  "title": "Ramsey's Theorem R(3, 3) <= 6",
+  "brief": "Ramsey's Theorem R(3, 3) <= 6 (Combinatorics, Showcase tier).\n\nProve the classic party theorem R(3, 3) <= 6: any symmetric two-coloring of the complete graph on 6 vertices contains a monochromatic triangle.\n\nFrozen declaration name: ramsey_three_three\n\nFrozen base definitions (include verbatim or import via base conventions):\ndef MonoTri (c : Fin 6 → Fin 6 → Bool) (col : Bool) : Prop :=\n  ∃ x y z : Fin 6, x ≠ y ∧ y ≠ z ∧ x ≠ z ∧ c x y = col ∧ c y z = col ∧ c x z = col\n\nFrozen theorem statement (must match verbatim):\ntheorem ramsey_three_three : ∀ c : Fin 6 → Fin 6 → Bool, (∀ x y, c x y = c y x) → MonoTri c true ∨ MonoTri c false\n\nSubmit a Lean 4 proof bundle inside proofs/t042/ with entry file proofs/t042/Proof.lean (optional helper .lean files allowed, up to 16 files and 512 KB total).\nYour name on the theorem you proved.",
+  "acceptance": "1. Bundle lives strictly inside proofs/t042/ with Proof.lean as entry file (no dot-directories, symlinks, or executable bits).\n2. Pinned Lean 4.14.0 kernel (Init only, no Mathlib) compiles Proof.lean and base VerifyHarness.lean with exit code 0.\n3. Theorem ramsey_three_three has the exact frozen type: ∀ c : Fin 6 → Fin 6 → Bool, (∀ x y, c x y = c y x) → MonoTri c true ∨ MonoTri c false\n4. Zero sorry/admit, zero custom axioms, zero unsafe/FFI/metaprogramming; #print axioms subset of [propext, Quot.sound].\n5. At least 16 substantive Lean lines.",
+  "slot_path": "proofs/t042",
+  "slot_kind": "bundle",
+  "check_kind": "auto",
+  "points": 6,
+  "depends_on": [],
+  "spec": {
+    "tier": "showcase",
+    "branch": "Combinatorics",
+    "declaration_name": "ramsey_three_three",
+    "statement_display": "Every 2-coloring of edges on Fin 6 has a monochromatic triangle",
+    "preamble": "def MonoTri (c : Fin 6 → Fin 6 → Bool) (col : Bool) : Prop :=\n  ∃ x y z : Fin 6, x ≠ y ∧ y ≠ z ∧ x ≠ z ∧ c x y = col ∧ c y z = col ∧ c x z = col",
+    "statement": "∀ c : Fin 6 → Fin 6 → Bool, (∀ x y, c x y = c y x) → MonoTri c true ∨ MonoTri c false",
+    "allowed_axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "min_proof_lines": 16,
+    "max_files": 16,
+    "max_bytes": 524288
+  },
+  "detail": {
+    "summary": "Prove the classic party theorem R(3, 3) <= 6: any symmetric two-coloring of the complete graph on 6 vertices contains a monochromatic triangle.",
+    "tier": "showcase",
+    "effort": {
+      "minutes": 35,
+      "model": "heavy",
+      "why": "Apply pigeonhole to the five neighbors of vertex 0, then inspect edges among the 3 same-color neighbors."
+    },
+    "preview": "thumbs/slot-t042.svg",
+    "needs": [
+      "Entry file proofs/t042/Proof.lean proving ramsey_three_three",
+      "Exact frozen statement: Every 2-coloring of edges on Fin 6 has a monochromatic triangle",
+      "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+      "Allowed axioms only: propext, Quot.sound"
+    ]
+  }
+}

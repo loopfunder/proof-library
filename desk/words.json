@@ -1,0 +1,11 @@
+{
+  "slug": "proof-library",
+  "title": "Proof Library",
+  "summary": "A shared wall of undergraduate theorems verified by a pinned Lean 4 kernel inside an isolated sandbox. Your name on the theorem you proved, with every line of the proof open to inspect.",
+  "item_one": "theorem slot",
+  "item_many": "theorem slots",
+  "built_one": "proof",
+  "built_many": "proofs",
+  "whole_name": "library",
+  "site_label": "Open the library"
+}

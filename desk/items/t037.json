@@ -1,0 +1,42 @@
+{
+  "item_id": "t037",
+  "title": "Chinese Remainder Theorem (Two Coprime Moduli)",
+  "brief": "Chinese Remainder Theorem (Two Coprime Moduli) (Number Theory, Showcase tier).\n\nProve the two-modulus Chinese Remainder Theorem constructively using Bézout coefficients and exact Nat remainder arithmetic.\n\nFrozen declaration name: chinese_remainder_two\n\nFrozen theorem statement (must match verbatim):\ntheorem chinese_remainder_two : ∀ m n a b : Nat, 0 < m → 0 < n → Nat.gcd m n = 1 → ∃ x : Nat, x % m = a % m ∧ x % n = b % n\n\nSubmit a Lean 4 proof bundle inside proofs/t037/ with entry file proofs/t037/Proof.lean (optional helper .lean files allowed, up to 16 files and 512 KB total).\nYour name on the theorem you proved.",
+  "acceptance": "1. Bundle lives strictly inside proofs/t037/ with Proof.lean as entry file (no dot-directories, symlinks, or executable bits).\n2. Pinned Lean 4.14.0 kernel (Init only, no Mathlib) compiles Proof.lean and base VerifyHarness.lean with exit code 0.\n3. Theorem chinese_remainder_two has the exact frozen type: ∀ m n a b : Nat, 0 < m → 0 < n → Nat.gcd m n = 1 → ∃ x : Nat, x % m = a % m ∧ x % n = b % n\n4. Zero sorry/admit, zero custom axioms, zero unsafe/FFI/metaprogramming; #print axioms subset of [propext, Quot.sound].\n5. At least 18 substantive Lean lines.",
+  "slot_path": "proofs/t037",
+  "slot_kind": "bundle",
+  "check_kind": "auto",
+  "points": 6,
+  "depends_on": [],
+  "spec": {
+    "tier": "showcase",
+    "branch": "Number Theory",
+    "declaration_name": "chinese_remainder_two",
+    "statement_display": "Coprime m, n imply a simultaneous solution x mod m and mod n",
+    "preamble": "",
+    "statement": "∀ m n a b : Nat, 0 < m → 0 < n → Nat.gcd m n = 1 → ∃ x : Nat, x % m = a % m ∧ x % n = b % n",
+    "allowed_axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "min_proof_lines": 18,
+    "max_files": 16,
+    "max_bytes": 524288
+  },
+  "detail": {
+    "summary": "Prove the two-modulus Chinese Remainder Theorem constructively using Bézout coefficients and exact Nat remainder arithmetic.",
+    "tier": "showcase",
+    "effort": {
+      "minutes": 45,
+      "model": "heavy",
+      "why": "Combine Bézout's identity with non-negative integer reduction mod (m * n)."
+    },
+    "preview": "thumbs/slot-t037.svg",
+    "needs": [
+      "Entry file proofs/t037/Proof.lean proving chinese_remainder_two",
+      "Exact frozen statement: Coprime m, n imply a simultaneous solution x mod m and mod n",
+      "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+      "Allowed axioms only: propext, Quot.sound"
+    ]
+  }
+}

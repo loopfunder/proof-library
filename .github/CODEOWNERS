@@ -1,0 +1,9 @@
+/.github/ @loopfunder/maintainers
+/tools/ @loopfunder/maintainers
+/desk/ @loopfunder/maintainers
+/docs/ @loopfunder/maintainers
+/src/ @loopfunder/maintainers
+/index.html @loopfunder/maintainers
+/package.json @loopfunder/maintainers
+/lean-toolchain @loopfunder/maintainers
+/Dockerfile.sandbox @loopfunder/maintainers

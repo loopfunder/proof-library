@@ -1,0 +1,42 @@
+{
+  "item_id": "t022",
+  "title": "Irrationality of the Square Root of Three",
+  "brief": "Irrationality of the Square Root of Three (Number Theory, Standard tier).\n\nExtend the sqrt(2) seed to prove that the square root of 3 is irrational via strong descent and divisibility by 3.\n\nFrozen declaration name: sqrt_three_irrational\n\nFrozen theorem statement (must match verbatim):\ntheorem sqrt_three_irrational : ∀ a b : Nat, a * a = 3 * (b * b) → b = 0\n\nSubmit a Lean 4 proof bundle inside proofs/t022/ with entry file proofs/t022/Proof.lean (optional helper .lean files allowed, up to 16 files and 512 KB total).\nYour name on the theorem you proved.",
+  "acceptance": "1. Bundle lives strictly inside proofs/t022/ with Proof.lean as entry file (no dot-directories, symlinks, or executable bits).\n2. Pinned Lean 4.14.0 kernel (Init only, no Mathlib) compiles Proof.lean and base VerifyHarness.lean with exit code 0.\n3. Theorem sqrt_three_irrational has the exact frozen type: ∀ a b : Nat, a * a = 3 * (b * b) → b = 0\n4. Zero sorry/admit, zero custom axioms, zero unsafe/FFI/metaprogramming; #print axioms subset of [propext, Quot.sound].\n5. At least 10 substantive Lean lines.",
+  "slot_path": "proofs/t022",
+  "slot_kind": "bundle",
+  "check_kind": "auto",
+  "points": 3,
+  "depends_on": [],
+  "spec": {
+    "tier": "standard",
+    "branch": "Number Theory",
+    "declaration_name": "sqrt_three_irrational",
+    "statement_display": "a^2 = 3 * b^2 implies b = 0 for naturals a, b",
+    "preamble": "",
+    "statement": "∀ a b : Nat, a * a = 3 * (b * b) → b = 0",
+    "allowed_axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "min_proof_lines": 10,
+    "max_files": 16,
+    "max_bytes": 524288
+  },
+  "detail": {
+    "summary": "Extend the sqrt(2) seed to prove that the square root of 3 is irrational via strong descent and divisibility by 3.",
+    "tier": "standard",
+    "effort": {
+      "minutes": 20,
+      "model": "standard",
+      "why": "Mod-3 square residue lemma combined with strong descent on b."
+    },
+    "preview": "thumbs/slot-t022.svg",
+    "needs": [
+      "Entry file proofs/t022/Proof.lean proving sqrt_three_irrational",
+      "Exact frozen statement: a^2 = 3 * b^2 implies b = 0 for naturals a, b",
+      "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+      "Allowed axioms only: propext, Quot.sound"
+    ]
+  }
+}

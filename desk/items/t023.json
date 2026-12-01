@@ -1,0 +1,42 @@
+{
+  "item_id": "t023",
+  "title": "Euclid's Infinitude of Primes",
+  "brief": "Euclid's Infinitude of Primes (Number Theory, Standard tier).\n\nProve Euclid's theorem that there is no largest prime, constructing a prime divisor of n! + 1 greater than any given n.\n\nFrozen declaration name: infinitely_many_primes\n\nFrozen base definitions (include verbatim or import via base conventions):\ndef IsPrime (p : Nat) : Prop := 2 ≤ p ∧ ∀ d : Nat, d ∣ p → d = 1 ∨ d = p\n\nFrozen theorem statement (must match verbatim):\ntheorem infinitely_many_primes : ∀ n : Nat, ∃ p : Nat, n < p ∧ IsPrime p\n\nSubmit a Lean 4 proof bundle inside proofs/t023/ with entry file proofs/t023/Proof.lean (optional helper .lean files allowed, up to 16 files and 512 KB total).\nYour name on the theorem you proved.",
+  "acceptance": "1. Bundle lives strictly inside proofs/t023/ with Proof.lean as entry file (no dot-directories, symlinks, or executable bits).\n2. Pinned Lean 4.14.0 kernel (Init only, no Mathlib) compiles Proof.lean and base VerifyHarness.lean with exit code 0.\n3. Theorem infinitely_many_primes has the exact frozen type: ∀ n : Nat, ∃ p : Nat, n < p ∧ IsPrime p\n4. Zero sorry/admit, zero custom axioms, zero unsafe/FFI/metaprogramming; #print axioms subset of [propext, Quot.sound].\n5. At least 14 substantive Lean lines.",
+  "slot_path": "proofs/t023",
+  "slot_kind": "bundle",
+  "check_kind": "auto",
+  "points": 3,
+  "depends_on": [],
+  "spec": {
+    "tier": "standard",
+    "branch": "Number Theory",
+    "declaration_name": "infinitely_many_primes",
+    "statement_display": "For every n there exists a prime p > n",
+    "preamble": "def IsPrime (p : Nat) : Prop := 2 ≤ p ∧ ∀ d : Nat, d ∣ p → d = 1 ∨ d = p",
+    "statement": "∀ n : Nat, ∃ p : Nat, n < p ∧ IsPrime p",
+    "allowed_axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "min_proof_lines": 14,
+    "max_files": 16,
+    "max_bytes": 524288
+  },
+  "detail": {
+    "summary": "Prove Euclid's theorem that there is no largest prime, constructing a prime divisor of n! + 1 greater than any given n.",
+    "tier": "standard",
+    "effort": {
+      "minutes": 25,
+      "model": "standard",
+      "why": "Smallest divisor >= 2 of n! + 1 is prime and exceeds n."
+    },
+    "preview": "thumbs/slot-t023.svg",
+    "needs": [
+      "Entry file proofs/t023/Proof.lean proving infinitely_many_primes",
+      "Exact frozen statement: For every n there exists a prime p > n",
+      "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+      "Allowed axioms only: propext, Quot.sound"
+    ]
+  }
+}

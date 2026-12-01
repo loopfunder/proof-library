@@ -1,0 +1,42 @@
+{
+  "item_id": "t034",
+  "title": "Group Cancellation Laws",
+  "brief": "Group Cancellation Laws (Algebra, Standard tier).\n\nProve left cancellation in an arbitrary group directly from the three axioms of associativity, left identity, and left inverse.\n\nFrozen declaration name: group_left_cancel\n\nFrozen theorem statement (must match verbatim):\ntheorem group_left_cancel : ∀ {G : Type} (mul : G → G → G) (e : G) (inv : G → G), (∀ x y z, mul (mul x y) z = mul x (mul y z)) → (∀ x, mul e x = x) → (∀ x, mul (inv x) x = e) → ∀ a b c, mul a b = mul a c → b = c\n\nSubmit a Lean 4 proof bundle inside proofs/t034/ with entry file proofs/t034/Proof.lean (optional helper .lean files allowed, up to 16 files and 512 KB total).\nYour name on the theorem you proved.",
+  "acceptance": "1. Bundle lives strictly inside proofs/t034/ with Proof.lean as entry file (no dot-directories, symlinks, or executable bits).\n2. Pinned Lean 4.14.0 kernel (Init only, no Mathlib) compiles Proof.lean and base VerifyHarness.lean with exit code 0.\n3. Theorem group_left_cancel has the exact frozen type: ∀ {G : Type} (mul : G → G → G) (e : G) (inv : G → G), (∀ x y z, mul (mul x y) z = mul x (mul y z)) → (∀ x, mul e x = x) → (∀ x, mul (inv x) x = e) → ∀ a b c, mul a b = mul a c → b = c\n4. Zero sorry/admit, zero custom axioms, zero unsafe/FFI/metaprogramming; #print axioms subset of [propext, Quot.sound].\n5. At least 5 substantive Lean lines.",
+  "slot_path": "proofs/t034",
+  "slot_kind": "bundle",
+  "check_kind": "auto",
+  "points": 2,
+  "depends_on": [],
+  "spec": {
+    "tier": "standard",
+    "branch": "Algebra",
+    "declaration_name": "group_left_cancel",
+    "statement_display": "In any group, a * b = a * c implies b = c",
+    "preamble": "",
+    "statement": "∀ {G : Type} (mul : G → G → G) (e : G) (inv : G → G), (∀ x y z, mul (mul x y) z = mul x (mul y z)) → (∀ x, mul e x = x) → (∀ x, mul (inv x) x = e) → ∀ a b c, mul a b = mul a c → b = c",
+    "allowed_axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "min_proof_lines": 5,
+    "max_files": 16,
+    "max_bytes": 524288
+  },
+  "detail": {
+    "summary": "Prove left cancellation in an arbitrary group directly from the three axioms of associativity, left identity, and left inverse.",
+    "tier": "standard",
+    "effort": {
+      "minutes": 10,
+      "model": "light",
+      "why": "Multiply on the left by inv a and simplify with associativity."
+    },
+    "preview": "thumbs/slot-t034.svg",
+    "needs": [
+      "Entry file proofs/t034/Proof.lean proving group_left_cancel",
+      "Exact frozen statement: In any group, a * b = a * c implies b = c",
+      "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+      "Allowed axioms only: propext, Quot.sound"
+    ]
+  }
+}

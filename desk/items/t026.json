@@ -1,0 +1,42 @@
+{
+  "item_id": "t026",
+  "title": "Euclid's Lemma for Primes",
+  "brief": "Euclid's Lemma for Primes (Number Theory, Standard tier).\n\nProve Euclid's lemma: if a prime divides a product of two natural numbers then it divides at least one factor.\n\nFrozen declaration name: euclid_lemma\n\nFrozen base definitions (include verbatim or import via base conventions):\ndef IsPrime (p : Nat) : Prop := 2 ≤ p ∧ ∀ d : Nat, d ∣ p → d = 1 ∨ d = p\n\nFrozen theorem statement (must match verbatim):\ntheorem euclid_lemma : ∀ p a b : Nat, IsPrime p → p ∣ (a * b) → p ∣ a ∨ p ∣ b\n\nSubmit a Lean 4 proof bundle inside proofs/t026/ with entry file proofs/t026/Proof.lean (optional helper .lean files allowed, up to 16 files and 512 KB total).\nYour name on the theorem you proved.",
+  "acceptance": "1. Bundle lives strictly inside proofs/t026/ with Proof.lean as entry file (no dot-directories, symlinks, or executable bits).\n2. Pinned Lean 4.14.0 kernel (Init only, no Mathlib) compiles Proof.lean and base VerifyHarness.lean with exit code 0.\n3. Theorem euclid_lemma has the exact frozen type: ∀ p a b : Nat, IsPrime p → p ∣ (a * b) → p ∣ a ∨ p ∣ b\n4. Zero sorry/admit, zero custom axioms, zero unsafe/FFI/metaprogramming; #print axioms subset of [propext, Quot.sound].\n5. At least 14 substantive Lean lines.",
+  "slot_path": "proofs/t026",
+  "slot_kind": "bundle",
+  "check_kind": "auto",
+  "points": 3,
+  "depends_on": [],
+  "spec": {
+    "tier": "standard",
+    "branch": "Number Theory",
+    "declaration_name": "euclid_lemma",
+    "statement_display": "Prime p | (a * b) implies p | a or p | b",
+    "preamble": "def IsPrime (p : Nat) : Prop := 2 ≤ p ∧ ∀ d : Nat, d ∣ p → d = 1 ∨ d = p",
+    "statement": "∀ p a b : Nat, IsPrime p → p ∣ (a * b) → p ∣ a ∨ p ∣ b",
+    "allowed_axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "min_proof_lines": 14,
+    "max_files": 16,
+    "max_bytes": 524288
+  },
+  "detail": {
+    "summary": "Prove Euclid's lemma: if a prime divides a product of two natural numbers then it divides at least one factor.",
+    "tier": "standard",
+    "effort": {
+      "minutes": 30,
+      "model": "standard",
+      "why": "Combine Bézout's identity with gcd(p, a) = 1 when p does not divide a."
+    },
+    "preview": "thumbs/slot-t026.svg",
+    "needs": [
+      "Entry file proofs/t026/Proof.lean proving euclid_lemma",
+      "Exact frozen statement: Prime p | (a * b) implies p | a or p | b",
+      "Pure Lean 4.14.0 Init only (no Mathlib, no sorry)",
+      "Allowed axioms only: propext, Quot.sound"
+    ]
+  }
+}

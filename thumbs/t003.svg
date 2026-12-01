@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 124" width="160" height="124" role="img" aria-label="t003 Cantor's Diagonal Theorem">
+  <rect x="1" y="1" width="158" height="122" rx="8" fill="#21182c" stroke="#b97cf0" stroke-width="1.8" stroke-opacity="0.95"/>
+  <rect x="1" y="1" width="158" height="4" rx="2" fill="#b97cf0" opacity="1"/>
+  <text x="12" y="21" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" fill="#d8b2fa">t003</text>
+  <circle cx="136" cy="18" r="2.6" fill="#b97cf0" stroke="#b97cf0" stroke-width="1"/><circle cx="144" cy="18" r="2.6" fill="#b97cf0" stroke="#b97cf0" stroke-width="1"/><circle cx="152" cy="18" r="2.6" fill="#b97cf0" stroke="#b97cf0" stroke-width="1"/>
+  <text x="12" y="38" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="#f3f5f8">Cantor's Diagonal</text>
+  <text x="12" y="51" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="#d7dde8">Theorem</text>
+  <text x="12" y="66" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.5" fill="#9fb0c7">No function f : A -&gt; (A -&gt; Pr...</text>
+  <rect x="14" y="76" width="107" height="3" rx="1.5" fill="#d8b2fa" opacity="0.45"/><rect x="22" y="82" width="58" height="3" rx="1.5" fill="#d8b2fa" opacity="0.65"/><rect x="30" y="88" width="81" height="3" rx="1.5" fill="#d8b2fa" opacity="0.85"/><rect x="14" y="94" width="104" height="3" rx="1.5" fill="#d8b2fa" opacity="0.45"/>
+  <text x="12" y="116" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.5" font-weight="600" fill="#d8b2fa">PROVED BY PROOF-LIBRARY</text>
+</svg>
