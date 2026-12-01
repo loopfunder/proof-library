@@ -320,8 +320,11 @@ export function runLeanKernel({ files, spec, leanBin = 'lean', timeoutMs = 120_0
         if (r.error.code === 'ENOENT') return { ok: false, missingBinary: true, reason: `Lean binary '${leanBin}' not found` };
         return { ok: false, reason: `Lean failed while compiling ${f.rel}: ${safeText(r.error.message, 120)}` };
       }
+      if (r.signal) {
+        return { ok: false, reason: `Lean was stopped by ${r.signal} while compiling ${f.rel} (memory, thread or time limit)` };
+      }
       if (r.status !== 0) {
-        const msg = safeText((r.stdout || '') + ' ' + (r.stderr || ''), 160);
+        const msg = safeText(`${r.stdout || ''} ${r.stderr || ''}`.trim(), 160);
         return { ok: false, reason: `Lean rejected ${f.rel}: ${msg || `exit ${r.status}`}` };
       }
       if (/declaration uses 'sorry'/i.test((r.stdout || '') + (r.stderr || ''))) {

@@ -112,3 +112,90 @@ jobs:
             fi
           done
           exit $fail
+
+  limits:
+    needs: build
+    if: ${{ always() && (needs.build.result == 'success' || inputs.image != '') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Pull the image by digest
+        env:
+          TOKEN: ${{ github.token }}
+          ACTOR: ${{ github.actor }}
+          IMAGE: ${{ inputs.image != '' && inputs.image || needs.build.outputs.image }}
+        run: |
+          set -euo pipefail
+          [[ "$IMAGE" =~ ^ghcr\.io/loopfunder/proof-library-sandbox(:[A-Za-z0-9._-]+)?@sha256:[0-9a-f]{64}$ ]]
+          printf '%s' "$TOKEN" | docker login ghcr.io -u "$ACTOR" --password-stdin
+          docker pull --quiet "$IMAGE"
+          docker logout ghcr.io
+          echo "IMAGE=$IMAGE" >> "$GITHUB_ENV"
+
+      # Hostile programs run directly in the container through the checker's own docker arguments
+      # and host-side limits, standing in for a contribution that managed to execute code.
+      - name: Hostile programs hit the sandbox limits
+        run: |
+          cat > "$RUNNER_TEMP/limits.mjs" <<'JS'
+          import { mkdirSync, mkdtempSync, readFileSync, existsSync, chmodSync } from 'node:fs';
+          import { join } from 'node:path';
+          import { buildDockerArgs, runBoundedProcess } from './tools/desk-check/sandbox.mjs';
+          import { loadProject } from './tools/desk-check/lib/common.mjs';
+          const base = loadProject('desk/project.json');
+          const cases = [
+            ['infinite loop', ['node', '-e', 'for(;;){}'], 20000],
+            ['memory hog', ['node', '-e', 'const a=[];for(;;)a.push(Buffer.alloc(64*1024*1024,1))'], 60000],
+            ['fork bomb', ['sh', '-c', 'i=0; while :; do sleep 300 & i=$((i+1)); [ $((i % 50)) = 0 ] && echo spawned $i; done'], 20000],
+            ['output flood', ['node', '-e', 'for(;;)process.stdout.write("x".repeat(65536))'], 60000],
+            ['environment', ['node', '-e', 'require("fs").writeFileSync("/work/out/env.json",JSON.stringify(Object.keys(process.env)))'], 30000],
+            ['network', ['node', '-e', 'const n=require("net");const s=n.connect(443,"140.82.112.3");s.on("connect",()=>{require("fs").writeFileSync("/work/out/net.txt","CONNECTED");process.exit(0)});s.on("error",e=>{require("fs").writeFileSync("/work/out/net.txt","ERR "+e.code);process.exit(0)});setTimeout(()=>{require("fs").writeFileSync("/work/out/net.txt","TIMEOUT");process.exit(0)},5000)'], 30000],
+            ['dns', ['node', '-e', 'require("dns").lookup("github.com",(e,a)=>{require("fs").writeFileSync("/work/out/dns.txt",e?"ERR "+e.code:"RESOLVED "+a)})'], 30000],
+            ['write base', ['node', '-e', 'try{require("fs").writeFileSync("/work/base/pwned","x");require("fs").writeFileSync("/work/out/base.txt","WROTE")}catch(e){require("fs").writeFileSync("/work/out/base.txt","ERR "+e.code)}'], 30000],
+            ['docker socket', ['node', '-e', 'require("fs").writeFileSync("/work/out/sock.txt",String(require("fs").existsSync("/var/run/docker.sock")))'], 30000],
+          ];
+          let bad = 0;
+          for (const [label, command, timeoutMs] of cases) {
+            const dir = mkdtempSync(join(process.env.RUNNER_TEMP, 'lim-'));
+            const input = join(dir, 'input'), out = join(dir, 'out');
+            mkdirSync(input); mkdirSync(out); chmodSync(out, 0o733);
+            const project = { ...base, sandbox: { ...base.sandbox, command } };
+            const name = 'lim-' + Math.random().toString(16).slice(2, 10);
+            const args = buildDockerArgs({ project, inputDir: input, baseDir: process.cwd(), outDir: out, itemId: 't004', bundleSha256: '0'.repeat(64), containerName: name });
+            const t0 = Date.now();
+            const r = await runBoundedProcess({ command: 'docker', args, env: { PATH: process.env.PATH }, cwd: dir, timeoutMs, maxOutputBytes: base.sandbox.max_output_bytes, containerName: name });
+            const read = (f) => existsSync(join(out, f)) ? readFileSync(join(out, f), 'utf8') : '';
+            const detail = { env: read('env.json'), net: read('net.txt'), dns: read('dns.txt'), base: read('base.txt'), sock: read('sock.txt') };
+            const left = Number(String(require_ps(name)));
+            console.log(`${label}: ok=${r.ok} budget=${r.budget} code=${r.code} ${((Date.now() - t0) / 1000).toFixed(1)}s out=${r.outputBytes}B ${JSON.stringify(detail)} leftover=${left}`);
+            const fail =
+              (label === 'infinite loop' && r.budget !== 'timeout') ||
+              (label === 'memory hog' && r.budget !== 'resource_limit') ||
+              (label === 'output flood' && r.budget !== 'output_limit') ||
+              (label === 'fork bomb' && r.ok) ||
+              (label === 'environment' && /GITHUB|ACTIONS|RUNNER|TOKEN/.test(detail.env)) ||
+              (label === 'network' && detail.net === 'CONNECTED') ||
+              (label === 'dns' && detail.dns.startsWith('RESOLVED')) ||
+              (label === 'write base' && detail.base === 'WROTE') ||
+              (label === 'docker socket' && detail.sock === 'true') ||
+              left !== 0 || existsSync(join(process.cwd(), 'pwned'));
+            if (fail) { bad++; console.log(`  FAILED: ${label}`); }
+          }
+          function require_ps(name) {
+            const { spawnSync } = process.getBuiltinModule('node:child_process');
+            return spawnSync('docker', ['ps', '-q', '--filter', `name=${name}`], { encoding: 'utf8' }).stdout.trim().split('\n').filter(Boolean).length;
+          }
+          process.exitCode = bad ? 1 : 0;
+          JS
+          cp "$RUNNER_TEMP/limits.mjs" ./limits-run.mjs
+          node ./limits-run.mjs
