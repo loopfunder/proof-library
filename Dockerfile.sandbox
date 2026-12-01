@@ -1,7 +1,7 @@
 # Reproducible Rung 1 sandbox image for proof-library: pinned Lean 4.14.0 (Init only) + Node 22.
 # Built and published by .github/workflows/sandbox-image.yml to ghcr.io/loopfunder/proof-library-sandbox; pin the immutable @sha256 digest
 # inside desk/project.json before switching this project on in production.
-FROM debian:bookworm-slim@sha256:56ff6d36d4eb3db13a741b342ec466f121480b5edbed42e4b000505eb54643f5
+FROM debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
 
 ARG LEAN_VERSION=v4.14.0
 ARG NODE_MAJOR=22
@@ -11,17 +11,19 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
   && rm -rf /var/lib/apt/lists/*
 
 # Install Node 22 binary distribution (no npm needed at runtime)
-RUN ARCH="$(dpkg --print-architecture)" \
-  && case "$ARCH" in amd64) NARCH=x64 ;; arm64) NARCH=arm64 ;; *) exit 1 ;; esac \
-  && curl -fsSL "https://nodejs.org/dist/v22.12.0/node-v22.12.0-linux-${NARCH}.tar.xz" \
-    | tar -xJ --strip-components=1 -C /usr/local
+# amd64 only: the GitHub runners that execute desk-check are x86_64. Downloads are checked by SHA-256.
+RUN test "$(dpkg --print-architecture)" = amd64 \
+  && curl -fsSL -o /tmp/node.tar.xz "https://nodejs.org/dist/v22.12.0/node-v22.12.0-linux-x64.tar.xz" \
+  && echo "22982235e1b71fa8850f82edd09cdae7e3f32df1764a9ec298c72d25ef2c164f  /tmp/node.tar.xz" | sha256sum -c - \
+  && tar -xJf /tmp/node.tar.xz --strip-components=1 -C /usr/local \
+  && rm /tmp/node.tar.xz
 
 # Install pinned Lean 4.14.0 release (core Init library only; no Mathlib, no network needed at check time)
-RUN ARCH="$(dpkg --print-architecture)" \
-  && case "$ARCH" in amd64) LARCH=linux ;; arm64) LARCH=linux_aarch64 ;; *) exit 1 ;; esac \
-  && mkdir -p /opt/lean \
-  && curl -fsSL "https://github.com/leanprover/lean4/releases/download/${LEAN_VERSION}/lean-4.14.0-${LARCH}.tar.zst" \
-    | tar --zstd -x --strip-components=1 -C /opt/lean
+RUN mkdir -p /opt/lean \
+  && curl -fsSL -o /tmp/lean.tar.zst "https://github.com/leanprover/lean4/releases/download/${LEAN_VERSION}/lean-4.14.0-linux.tar.zst" \
+  && echo "320f18e7d58271d95fced740522b5a5ed41b85b2af5bf0e8ab9a8dbc380e450a  /tmp/lean.tar.zst" | sha256sum -c - \
+  && tar --zstd -xf /tmp/lean.tar.zst --strip-components=1 -C /opt/lean \
+  && rm /tmp/lean.tar.zst
 
 ENV PATH="/opt/lean/bin:/usr/local/bin:/usr/bin:/bin"
 USER 65532:65532
