@@ -9,6 +9,13 @@ import { dirname, join } from 'node:path';
 import { safeText } from './lib/common.mjs';
 
 export const STAGE = 'lean-proof';
+// The slot's frozen base definitions (spec.preamble) are compiled from the base branch as this module.
+// Contributors import it; they never restate or redefine those definitions.
+export const SPEC_MODULE = 'Spec';
+export function hasBaseDefinitions(spec) {
+  return typeof spec?.preamble === 'string' && spec.preamble.trim().length > 0;
+}
+
 export const DEFAULT_ALLOWED_AXIOMS = Object.freeze(['propext', 'Classical.choice', 'Quot.sound']);
 
 // Banned Lean constructs that can bypass soundness, inject axioms, run arbitrary IO/FFI,
@@ -124,6 +131,7 @@ export function scanBundleFiles(files, spec) {
   if (!Array.isArray(files) || files.length === 0) {
     return { ok: false, reason: 'bundle contains no files' };
   }
+  const hasSpec = hasBaseDefinitions(spec);
   const maxFiles = spec.max_files ?? 16;
   const maxBytes = spec.max_bytes ?? 524288;
   if (files.length > maxFiles) {
@@ -145,6 +153,9 @@ export function scanBundleFiles(files, spec) {
     const modName = f.rel.slice(0, -5).replace(/\//g, '.');
     siblingModules.add(modName);
     if (f.rel === 'Proof.lean') entryFile = f;
+    if (modName === SPEC_MODULE) {
+      return { ok: false, reason: `${f.rel}: the module name ${SPEC_MODULE} is reserved for the slot's frozen base definitions` };
+    }
   }
 
   if (!entryFile) {
@@ -169,6 +180,7 @@ export function scanBundleFiles(files, spec) {
     // Only allow imports of sibling modules inside this same bundle (never external/Lean compiler modules).
     for (const match of stripped.matchAll(/^\s*import\s+([^\r\n]+)/gm)) {
       const target = match[1].trim();
+      if (target === SPEC_MODULE && hasSpec) continue;
       if (!siblingModules.has(target) || target === 'Proof') {
         return { ok: false, reason: `${f.rel}: forbidden import '${safeText(target, 60)}' (only sibling helper files in this bundle may be imported)` };
       }
@@ -209,21 +221,19 @@ export function scanBundleFiles(files, spec) {
 // guarantees that contributor's theorem has a type definitionally identical to the frozen statement
 // and reports every axiom it transitively depends on.
 export function buildVerifyHarness(spec, contributorModule = 'Proof') {
+  // The statement is elaborated against the base-branch Spec module, so a bundle that defines its own
+  // version of a frozen definition either fails to import alongside Spec or fails this type check.
   const lines = [
+    ...(hasBaseDefinitions(spec) ? [`import ${SPEC_MODULE}`] : []),
     `import ${contributorModule}`,
     '',
     'namespace DeskVerifyHarness',
+    '-- Kernel check that the proved theorem matches the frozen statement verbatim',
+    `def _desk_statement_check : ${spec.statement} := @${spec.declaration_name}`,
+    '#print axioms _desk_statement_check',
+    'end DeskVerifyHarness',
+    '',
   ];
-  if (spec.preamble && spec.preamble.trim()) {
-    lines.push('-- Base-branch frozen definitions');
-    lines.push(spec.preamble.trim());
-    lines.push('');
-  }
-  lines.push('-- Kernel check that the proved theorem matches the frozen statement verbatim');
-  lines.push(`def _desk_statement_check : ${spec.statement} := @${spec.declaration_name}`);
-  lines.push('#print axioms _desk_statement_check');
-  lines.push('end DeskVerifyHarness');
-  lines.push('');
   return lines.join('\n');
 }
 
@@ -280,7 +290,18 @@ export function runLeanKernel({ files, spec, leanBin = 'lean', timeoutMs = 120_0
       LEAN_PATH: workDir,
     };
 
-    // Compile helper files first (everything except Proof.lean), then Proof.lean -> .olean.
+    // Compile the trusted Spec module (base definitions) first, then helpers, then Proof.lean.
+    if (hasBaseDefinitions(spec)) {
+      const specPath = join(workDir, `${SPEC_MODULE}.lean`);
+      writeFileSync(specPath, `${spec.preamble.trim()}\n`, 'utf8');
+      const sr = spawnSync(leanBin, ['-o', join(workDir, `${SPEC_MODULE}.olean`), specPath], {
+        cwd: workDir, env: leanEnv, timeout: timeoutMs, maxBuffer: maxOutputBytes, encoding: 'utf8',
+      });
+      if (sr.error?.code === 'ENOENT') return { ok: false, missingBinary: true, reason: `Lean binary '${leanBin}' not found` };
+      if (sr.error || sr.status !== 0) {
+        return { ok: false, reason: `the slot's base definitions did not compile: ${safeText((sr.stdout || '') + ' ' + (sr.stderr || '') || String(sr.error?.message), 160)}` };
+      }
+    }
     const ordered = [
       ...files.filter((f) => f.rel !== 'Proof.lean'),
       ...files.filter((f) => f.rel === 'Proof.lean'),

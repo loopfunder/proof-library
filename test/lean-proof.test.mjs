@@ -123,6 +123,21 @@ test('scanner strips nested comments and strings accurately and rejects every ba
   // Missing Proof.lean or non-.lean file rejected.
   assert.equal(scanBundleFiles([{ rel: 'Helper.lean', text: goodText }], item.spec).ok, false);
   assert.equal(scanBundleFiles([{ rel: 'Proof.lean', text: goodText }, { rel: 'notes.txt', text: 'hi' }], item.spec).ok, false);
+
+  // The base definitions arrive as the trusted Spec module: a bundle may import it but never supply it,
+  // and a slot without base definitions has no Spec to import.
+  assert.match(goodText, /^import Spec$/m);
+  const forged = scanBundleFiles([{ rel: 'Proof.lean', text: goodText }, { rel: 'Spec.lean', text: 'def sumOdd (n : Nat) : Nat := n * n' }], item.spec);
+  assert.equal(forged.ok, false);
+  assert.match(forged.reason, /reserved/);
+  const plain = loadItem('t003');
+  const seed3 = readFileSync(join(ROOT, 'proofs/t003/Proof.lean'), 'utf8');
+  assert.equal(scanBundleFiles([{ rel: 'Proof.lean', text: seed3 }], plain.spec).ok, true);
+  assert.equal(scanBundleFiles([{ rel: 'Proof.lean', text: `import Spec\n${seed3}` }], plain.spec).ok, false);
+  const harness = buildVerifyHarness(item.spec, 'Proof');
+  assert.match(harness, /^import Spec\nimport Proof\n/);
+  assert.doesNotMatch(harness, /def sumOdd/);
+  assert.doesNotMatch(buildVerifyHarness(plain.spec, 'Proof'), /import Spec/);
 });
 
 test('kernel axiom check and statement harness reject sorryAx, custom axioms, classical axioms on constructive slots, and compile errors', t => {

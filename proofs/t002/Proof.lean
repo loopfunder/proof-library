@@ -15,7 +15,7 @@ theorem sqrt_two_irrational : ∀ a b : Nat, a * a = 2 * (b * b) → b = 0 := by
       have hsub : (b' + 1) * (b' + 1) = 2 * (a' * a') := by
         rw [ha'] at hab
         have hmul : 2 * a' * (2 * a') = 2 * (2 * (a' * a')) := by
-          rw [Nat.mul_assoc, Nat.mul_left_comm a' 2 a', ← Nat.mul_assoc]
+          ac_rfl
         omega
       have hb_even : ∃ k : Nat, b' + 1 = 2 * k := even_of_sq_even (b' + 1) ⟨a' * a', hsub⟩
       rcases hb_even with ⟨k, hk⟩
@@ -23,7 +23,7 @@ theorem sqrt_two_irrational : ∀ a b : Nat, a * a = 2 * (b * b) → b = 0 := by
       have hdesc : a' * a' = 2 * (k * k) := by
         rw [hk] at hsub
         have hmul : 2 * k * (2 * k) = 2 * (2 * (k * k)) := by
-          rw [Nat.mul_assoc, Nat.mul_left_comm k 2 k, ← Nat.mul_assoc]
+          ac_rfl
         omega
       have hk0 : k = 0 := ih k hk_lt a' hdesc
       omega

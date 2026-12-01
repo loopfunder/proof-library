@@ -38,17 +38,17 @@
       "proof": {
         "author": "proof-library",
         "seed": true,
-        "bundle_sha256": "fcea20ac3f7d070e7341e969907fefa6cb2360948b69842715de8ad889aa032d",
-        "total_bytes": 519,
-        "total_lines": 14,
+        "bundle_sha256": "416492b6bea9e236adb099149d7c1c1345e639c1395ef799c0d9e0f18b17a645",
+        "total_bytes": 376,
+        "total_lines": 9,
         "file_count": 1,
         "files": [
           {
             "rel": "Proof.lean",
-            "bytes": 519,
-            "lines": 14,
-            "sha256": "09242d42586b8346f3859adfeb8881bb8640905e8f10766f9def38eed526822f",
-            "content": "-- Proof Library Seed t001: Triangular Number Sum Formula\n-- Pure Lean 4.14.0 (Init only), zero sorry, zero classical axioms.\n\ndef sumFirst : Nat -> Nat\n  | 0 => 0\n  | n + 1 => sumFirst n + (n + 1)\n\ntheorem triangular_sum : ∀ n : Nat, 2 * sumFirst n = n * (n + 1) := by\n  intro n\n  induction n with\n  | zero =>\n    rfl\n  | succ k ih =>\n    simp only [sumFirst, Nat.mul_add]\n    rw [ih]\n    have h1 : k * (k + 1) + 2 * (k + 1) = (k + 2) * (k + 1) := by\n      rw [Nat.add_mul]\n    rw [h1, Nat.mul_comm (k + 2) (k + 1)]\n"
+            "bytes": 376,
+            "lines": 9,
+            "sha256": "4320db9c954f42fc606fd232b15c70ab61c5d27a134c545b7139f992e7882908",
+            "content": "import Spec\n-- Proof Library Seed t001: Triangular Number Sum Formula\n-- Pure Lean 4.14.0 (Init only), zero sorry, zero classical axioms.\n\n\ntheorem triangular_sum : ∀ n : Nat, 2 * sumFirst n = n * (n + 1) := by\n  intro n\n  induction n with\n  | zero =>\n    rfl\n  | succ k ih =>\n    simp only [sumFirst, Nat.mul_add, Nat.add_mul, Nat.mul_one, Nat.one_mul] at ih ⊢\n    omega\n"
           }
         ]
       }
@@ -85,24 +85,24 @@
       "proof": {
         "author": "proof-library",
         "seed": true,
-        "bundle_sha256": "bbd64eeb9360ea045128beb0f4aa9b599712250e026406c0b27e96383001e172",
-        "total_bytes": 1700,
+        "bundle_sha256": "13e0c65ed14cd504b5db0d92cd8aef1c88016f0f43677e0b1159a449b297e7e5",
+        "total_bytes": 1512,
         "total_lines": 37,
         "file_count": 2,
         "files": [
           {
             "rel": "Parity.lean",
-            "bytes": 484,
+            "bytes": 410,
             "lines": 11,
-            "sha256": "fef8644e9c2c259571d44cc7cad15c630c25a2e7918d453050f7a0889099e2f2",
-            "content": "-- Helper module for Seed t002: Parity of squares in Nat (Init only).\n\ntheorem even_of_sq_even : ∀ n : Nat, (∃ k : Nat, n * n = 2 * k) → ∃ m : Nat, n = 2 * m := by\n  intro n h\n  rcases h with ⟨k, hk⟩\n  have hmod : n % 2 = 0 ∨ n % 2 = 1 := by omega\n  rcases hmod with h0 | h1\n  · exact ⟨n / 2, by omega⟩\n  · have hodd : n = 2 * (n / 2) + 1 := by omega\n    have hsq : n * n = 2 * (2 * (n / 2) * (n / 2) + 2 * (n / 2)) + 1 := by\n      rw [hodd]\n      omega\n    omega\n"
+            "sha256": "5c4eb876ca361ea72d5395edd0546dd0bd849b3edbb8640eaa8d68278a8a4619",
+            "content": "-- Helper module for Seed t002: Parity of squares in Nat (Init only).\n\ntheorem even_of_sq_even : ∀ n : Nat, (∃ k : Nat, n * n = 2 * k) → ∃ m : Nat, n = 2 * m := by\n  intro n h\n  rcases h with ⟨k, hk⟩\n  refine ⟨n / 2, ?_⟩\n  have hmod := Nat.mul_mod n n 2\n  rw [hk] at hmod\n  have h2 : n % 2 = 0 ∨ n % 2 = 1 := by omega\n  rcases h2 with h0 | h1\n  · omega\n  · rw [h1] at hmod\n    simp at hmod\n"
           },
           {
             "rel": "Proof.lean",
-            "bytes": 1216,
+            "bytes": 1102,
             "lines": 26,
-            "sha256": "ab923d8424e11be39698e16354ba69e202c3f8b141bc99a706a913b74a627931",
-            "content": "-- Proof Library Seed t002: Irrationality of the Square Root of Two\n-- Multi-file bundle demonstrating sibling helper import (Parity.lean).\nimport Parity\n\ntheorem sqrt_two_irrational : ∀ a b : Nat, a * a = 2 * (b * b) → b = 0 := by\n  intro a b\n  induction b using Nat.strongRecOn generalizing a with\n  | ind b ih =>\n    intro hab\n    cases b with\n    | zero => rfl\n    | succ b' =>\n      have ha_even : ∃ m : Nat, a = 2 * m := even_of_sq_even a ⟨(b' + 1) * (b' + 1), hab⟩\n      rcases ha_even with ⟨a', ha'⟩\n      have hsub : (b' + 1) * (b' + 1) = 2 * (a' * a') := by\n        rw [ha'] at hab\n        have hmul : 2 * a' * (2 * a') = 2 * (2 * (a' * a')) := by\n          rw [Nat.mul_assoc, Nat.mul_left_comm a' 2 a', ← Nat.mul_assoc]\n        omega\n      have hb_even : ∃ k : Nat, b' + 1 = 2 * k := even_of_sq_even (b' + 1) ⟨a' * a', hsub⟩\n      rcases hb_even with ⟨k, hk⟩\n      have hk_lt : k < b' + 1 := by omega\n      have hdesc : a' * a' = 2 * (k * k) := by\n        rw [hk] at hsub\n        have hmul : 2 * k * (2 * k) = 2 * (2 * (k * k)) := by\n          rw [Nat.mul_assoc, Nat.mul_left_comm k 2 k, ← Nat.mul_assoc]\n        omega\n      have hk0 : k = 0 := ih k hk_lt a' hdesc\n      omega\n"
+            "sha256": "49d913d0919c36a765739f2991a59c1c71698d9b76a38e1d881241cae54f5750",
+            "content": "-- Proof Library Seed t002: Irrationality of the Square Root of Two\n-- Multi-file bundle demonstrating sibling helper import (Parity.lean).\nimport Parity\n\ntheorem sqrt_two_irrational : ∀ a b : Nat, a * a = 2 * (b * b) → b = 0 := by\n  intro a b\n  induction b using Nat.strongRecOn generalizing a with\n  | ind b ih =>\n    intro hab\n    cases b with\n    | zero => rfl\n    | succ b' =>\n      have ha_even : ∃ m : Nat, a = 2 * m := even_of_sq_even a ⟨(b' + 1) * (b' + 1), hab⟩\n      rcases ha_even with ⟨a', ha'⟩\n      have hsub : (b' + 1) * (b' + 1) = 2 * (a' * a') := by\n        rw [ha'] at hab\n        have hmul : 2 * a' * (2 * a') = 2 * (2 * (a' * a')) := by\n          ac_rfl\n        omega\n      have hb_even : ∃ k : Nat, b' + 1 = 2 * k := even_of_sq_even (b' + 1) ⟨a' * a', hsub⟩\n      rcases hb_even with ⟨k, hk⟩\n      have hk_lt : k < b' + 1 := by omega\n      have hdesc : a' * a' = 2 * (k * k) := by\n        rw [hk] at hsub\n        have hmul : 2 * k * (2 * k) = 2 * (2 * (k * k)) := by\n          ac_rfl\n        omega\n      have hk0 : k = 0 := ih k hk_lt a' hdesc\n      omega\n"
           }
         ]
       }

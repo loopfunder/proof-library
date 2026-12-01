@@ -502,7 +502,7 @@ function buildItemJson(t) {
     t.summary,
     '',
     `Frozen declaration name: ${t.decl}`,
-    ...(t.preamble ? ['', 'Frozen base definitions (include verbatim or import via base conventions):', t.preamble] : []),
+    ...(t.preamble ? ['', 'Frozen base definitions (the verifier compiles them as the module Spec; start Proof.lean with `import Spec` and do not restate them):', t.preamble] : []),
     '',
     'Frozen theorem statement (must match verbatim):',
     `theorem ${t.decl} : ${t.statement}`,

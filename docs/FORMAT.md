@@ -16,7 +16,7 @@ Each open slot in Proof Library is one stated undergraduate theorem whose statem
 ## Lean 4 rules
 
 - Pinned toolchain: `leanprover/lean4:v4.14.0` (core `Init` only, no Mathlib, zero network access).
-- `Proof.lean` must declare the exact theorem name (`spec.declaration_name`) with a type definitionally equal to the base-branch frozen statement (`spec.statement`), using any base definitions in `spec.preamble`.
+- `Proof.lean` must declare the exact theorem name (`spec.declaration_name`) with a type definitionally equal to the base-branch frozen statement (`spec.statement`), using the base definitions in `spec.preamble`. When a slot has base definitions, the verifier compiles them from the base branch as the module `Spec`: start `Proof.lean` (and any helper that needs them) with `import Spec` and do not restate or redefine them. A bundle file named `Spec.lean` is refused.
 - Sibling helper files inside the same bundle may be imported by module name (for example `import Parity` when `Parity.lean` is in the same slot directory). External imports and `Lean.*` imports are refused.
 - Forbidden constructs (rejected before kernel execution and verified by `#print axioms`):
   - `sorry`, `admit`, `sorryAx`
